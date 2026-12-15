@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sloppo changes, Dec 11</title>
+<meta name="claude:search" content="A visual changelog for one day of work on a small 3D arena game: action tokens shown as gold coins over the inventory, floating mini health bars over units, colour-coded damage numbers, a rebuilt arena, trampolines and a bazooka. Animated GIFs and screenshots from the game sit beside short notes on each change. A dev log or patch notes page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12261b;--band:#183223;--deep:#0c1b13;--ink:#eef3ea;--soft:#b9c9b6;--gold:#f2b63d;--orange:#f39a3a;--blue:#7cc6ff;--green:#5fe27a;--line:#2b4a36}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f1e4;--band:#e9e4cf;--deep:#1c3626;--ink:#16241a;--soft:#45584a;--gold:#a8730c;--orange:#b85e12;--blue:#1f6fb0;--green:#1f8a3a;--line:#d3ccb0}
+@media(prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--bg:#f4f1e4;--band:#e9e4cf;--deep:#1c3626;--ink:#16241a;--soft:#45584a;--gold:#a8730c;--orange:#b85e12;--blue:#1f6fb0;--green:#1f8a3a;--line:#d3ccb0}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+h3{font-size:22px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+img{max-width:100%;display:block;border-radius:10px}
+a{color:var(--gold)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--band)}
+.hero{background:var(--deep);color:#eef3ea}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{color:#c9d8c5;font-size:18px}
+.hero .gif img{border:3px solid #f2b63d;box-shadow:0 0 40px rgba(242,182,61,.25)}
+.commits{display:grid;gap:10px;margin-top:18px}
+.commit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.commit code{font:600 14px ui-monospace,Consolas,monospace;color:#f2b63d}
+.commit span{color:#eef3ea}
+.commit small{grid-column:2;color:#9fb39b;font-size:14px}
+nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);background:var(--deep);border-top:1px solid #23402e;position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;color:#eef3ea;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:999px;background:#1d3a28;min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:#f2b63d;color:#12261b;outline:none}
+@media(max-width:900px){nav.scroll{position:static}}
+.scroll{overflow-x:auto}
+.lead{font-size:18px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start;margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+figure{margin:0}
+figcaption{font-size:14.5px;color:var(--soft);margin-top:8px;line-height:1.45}
+.rules{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.rules li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe6a6,#f2b63d 55%,#a8730c);margin-top:4px;box-shadow:0 0 0 2px rgba(242,182,61,.25)}
+.tag{display:inline-block;font-weight:700;font-size:14px;padding:2px 10px;border-radius:999px;margin-right:6px}
+.t-blue{background:rgba(124,198,255,.18);color:var(--blue)}
+.t-green{background:rgba(95,226,122,.18);color:var(--green)}
+.t-white{background:rgba(127,127,127,.18);color:var(--ink)}
+.when{font-weight:700;color:var(--orange);margin-bottom:6px;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:16px 0 4px}
+.stat b{display:block;font:800 34px/1 "Baloo 2",Nunito,sans-serif;color:var(--gold)}
+.stat span{font-size:14px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="devlog-bar" style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px max(5vw,16px);background:#07131b;font:700 15px Nunito,system-ui,sans-serif"><b style="color:#f2b63d;margin-right:auto">Sloppo devlog</b><a style="color:#eef4f6;text-decoration:none;padding:8px 12px;border-radius:999px;background:#18303d;min-height:40px;display:inline-flex;align-items:center" href="../">All updates</a><span></span><a style="color:#eef4f6;text-decoration:none;padding:8px 12px;border-radius:999px;background:#18303d;min-height:40px;display:inline-flex;align-items:center" href="../2026-12-12/">Dec 12 →</a></div>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Sloppo, December 11: action tokens, floating HUDs and a new arena</h1>
+      <p>Two commits today. The morning rebuilt the arena and added trampolines, impact damage, hitstop and the Bazooka. The afternoon added the action token system, floating unit HUDs and damage numbers coloured by health pool.</p>
+      <div class="commits">
+        <div class="commit"><code>d863bc8</code><span>Add Bazooka, hitstop, trampolines and impact damage; rebuild the arena</span><small>09:40, 76 files</small></div>
+        <div class="commit"><code>aee3231</code><span>Add action tokens, floating unit HUDs and pool-coloured damage numbers</span><small>11:50</small></div>
+      </div>
+    </div>
+    <figure class="gif">
+      <img src="img/tokens_flow.gif" alt="Gold coins hover over the inventory, trail behind the selection as it moves, then the lead coin slams into the SMG slot; when the SMG runs dry the coin sinks in and bursts" width="520" height="250">
+      <figcaption style="color:#9fb39b">The coins follow the selection, slam into a slot on first use, then sink in and burst when the weapon runs dry.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#tokens">Action tokens</a>
+  <a href="#floating">Floating HUDs</a>
+  <a href="#numbers">Damage numbers</a>
+  <a href="#arena">Arena</a>
+  <a href="#trampolines">Trampolines</a>
+  <a href="#bazooka">Bazooka</a>
+  <a href="#feel">Hit feel</a>
+</nav>
+
+<section class="band" id="tokens">
+  <div class="wrap">
+    <div class="when">Afternoon</div>
+    <h2>Action tokens limit special actions to 2 a turn</h2>
+    <p class="lead">Each unit gets 2 tokens per turn. Using an item spends one, and the coin stays in that slot until it's freed.</p>
+    <div class="two">
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Weapons</b> take a token on the first shot (or when a Bazooka charge starts) and keep it for the turn. More shots cost nothing. While a weapon holds a token you can't switch away from it.</span></li>
+          <li><i class="coin"></i><span><b>Running out of ammo</b> destroys the token along with the weapon. So does an item pushed out of the hopper.</span></li>
+          <li><i class="coin"></i><span><b>DEFENSE items</b> keep their token through other players' turns, so a shield stays up. It switches off and frees the token at the start of your next turn; switching it off yourself gives the token straight back.</span></li>
+          <li><i class="coin"></i><span><b>No tokens left:</b> using an item does nothing, the selector flashes red and a "denied" sound plays.</span></li>
+          <li><i class="coin"></i><span><b>Refresh:</b> tokens come back when the unit's turn starts. In solo play, End Turn (Enter) refreshes them.</span></li>
+          <li><i class="coin"></i><span><b>Token pickups:</b> 8 floating coins in trick-jump spots each give a temporary token for the current turn. Temporary tokens are spent first and pulse see-through. They respawn after 30 s.</span></li>
+        </ul>
+      </div>
+      <figure>
+        <img src="img/tokens_shield.gif" alt="The coin lands in the Ricochield slot and stays; moving the selection away and back; a temporary token joins the line; switching the shield off lifts the coin back out" width="520" height="250" loading="lazy">
+        <figcaption>A shield's coin stays put while you select other slots. Over an active slot the line shrinks to follow-coin size. A temporary token joins the line, and switching the shield off lifts its coin back out.</figcaption>
+      </figure>
+    </div>
+
+    <h3 style="margin-top:34px">How the coins look</h3>
+    <p>Metallic gold 3D coins hover over the selection. The lead is big and solid; the rest are smaller, see-through and trail out on the side the selection came from. On use, the lead lifts and slams into the slot. Light rises from the slot's top edge, a gold pulse runs down the card, and the slot keeps a rolling gold gradient outline with a matching glow. The item icon draws above the overlay and grows to 115%. The coin rests half-sunk in the top edge with a soft breathing glow. When the item is used up, the coin sinks fully in, then bursts into sparks, a ring and spinning shards.</p>
+    <div class="grid">
+      <figure><img src="img/tokens_landing.jpg" alt="Coin landing in the pistol slot with gold light rising from the top edge" loading="lazy"><figcaption>Landing: light pours up from the slot's top edge.</figcaption></figure>
+      <figure><img src="img/tokens_active_weapon.jpg" alt="Coin resting half in the active pistol slot with a gold outline; the health bar sits under the inventory" loading="lazy"><figcaption>Active: the coin rests half in, with a rolling gold outline and a bigger icon. The HUD health bar now sits under the boxes.</figcaption></figure>
+      <figure><img src="img/tokens_sinking.jpg" alt="Coin sinking into an empty pistol slot" loading="lazy"><figcaption>Used up (0/12): the coin sinks fully into the box…</figcaption></figure>
+      <figure><img src="img/tokens_burst.jpg" alt="Gold burst of sparks and shards over the empty slot" loading="lazy"><figcaption>…then the gold burst.</figcaption></figure>
+      <figure><img src="img/tokens_temp.jpg" alt="A translucent temporary coin over the SMG while the shield's coin rests in its slot" loading="lazy"><figcaption>A temporary token from a pickup pulses see-through; the shield's coin keeps resting in its slot.</figcaption></figure>
+      <figure><img src="img/token_pickup_world.jpg" alt="A floating gold token pickup in the arena" loading="lazy"><figcaption>One of the 8 token pickups on the map.</figcaption></figure>
+    </div>
+    <p class="note" style="margin-top:16px">New sounds: slam, return, shatter, denied, locked, pickup and new-turn refresh.</p>
+  </div>
+</section>
+
+<section class="band alt" id="floating">
+  <div class="wrap">
+    <div class="when">Afternoon</div>
+    <h2>Floating HUDs show other units' inventory and health</h2>
+    <p class="lead">Each unit carries a mini version of its inventory above a compact health bar. It's shown only while you're aiming near that unit, and never over the unit you're playing.</p>
+    <div class="two">
+      <figure>
+        <img src="img/floating_widget.gif" alt="The camera turns away from a unit and its floating widget fades out, then back; hits produce blue, green and white damage numbers" width="540" height="309" loading="lazy">
+        <figcaption>The widget fades as the unit drifts sideways and is gone at 80% of the way to the screen edge. Hits then cut through the shield, BIG HEART and own health in turn.</figcaption>
+      </figure>
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Mini inventory:</b> one box per slot in the HUD card colours, with the item's icon and a thin ammo strip. Outlines are gold for a token, blue for an active defense item and white for the selection.</span></li>
+          <li><i class="coin"></i><span><b>Mini health bar:</b> the HUD bar's colours and behaviour (low-health red, damage trail, red flash, bonus and shield sections) with a white outline and no glow. Bonus and shield squeeze into the fixed width.</span></li>
+          <li><i class="coin"></i><span><b>Fade:</b> fully visible near the screen centre, faded out by 80% of the way to either edge (measured on a 16:9 screen). Hidden behind the camera, smaller with distance.</span></li>
+        </ul>
+        <figure style="margin-top:18px"><img src="img/floatbar_shield.jpg" alt="Floating widget with BIG HEART, active shield and pistol boxes over a bar with green and blue sections" loading="lazy"><figcaption>BIG HEART (green box and bar section), an active Ricochield (blue outline and section) and a pistol.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="numbers">
+  <div class="wrap">
+    <div class="when">Afternoon</div>
+    <h2>Damage numbers take the colour of the health pool they hit</h2>
+    <div class="two">
+      <div>
+        <p class="lead">One hit now gives a separate number for each pool it cut into, stacked upward.</p>
+        <p><span class="tag t-blue">Blue</span>a DEFENSE item soaked it</p>
+        <p><span class="tag t-green">Green</span>a BOON's bonus health (BIG HEART) took it</p>
+        <p><span class="tag t-white">White</span>it reached the unit's own health</p>
+        <p class="note">Network play shows the same colours, because damage is replayed on every machine.</p>
+      </div>
+      <figure><img src="img/floatbar_numbers.jpg" alt="Damage numbers 50 in blue, 40 in green and 5 in white over a unit" loading="lazy"><figcaption>A single 95 damage hit: 50 to the shield, 40 to BIG HEART, 5 to health. The large white 50 is the shield's reflection hitting the other test unit.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="arena">
+  <div class="wrap">
+    <div class="when">Morning</div>
+    <h2>The arena was rebuilt around a 38.5 m spire</h2>
+    <p class="lead">A central spire with 6 m floors and one climbing path, ringed by eight big floating islands at 8–28 m with no stepping-stone chains between them.</p>
+    <div class="stats">
+      <div class="stat"><b>38.5 m</b><span>central spire</span></div>
+      <div class="stat"><b>8</b><span>floating islands, 8–28 m up</span></div>
+      <div class="stat"><b>±70 m</b><span>boundary</span></div>
+      <div class="stat"><b>8</b><span>token pickups</span></div>
+    </div>
+    <p>You get around by chimney climbs, big wall-jump walls, trampolines, two lifts or rocket jumps. The level generator now checks clashes, headroom and routes. Units spawn on the islands in local matches, and solo play starts on the south-east island with the kit.</p>
+    <div class="grid">
+      <figure><img src="img/arena_overview.jpg" alt="Overview of the rebuilt arena" loading="lazy"><figcaption>Overview.</figcaption></figure>
+      <figure><img src="img/map_top.jpg" alt="Top-down view of the arena layout" loading="lazy"><figcaption>From above: the spire in the middle, islands around it.</figcaption></figure>
+      <figure><img src="img/map_spire_top.jpg" alt="The top of the central spire" loading="lazy"><figcaption>The spire's top floors.</figcaption></figure>
+      <figure><img src="img/map_trampoline_island.jpg" alt="A trampoline beside tall pillars and an island" loading="lazy"><figcaption>A trampoline route up to an island.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="trampolines">
+  <div class="wrap">
+    <div class="when">Morning</div>
+    <h2>Trampolines bounce you back as high as you fell</h2>
+    <div class="two">
+      <figure><img src="img/trampoline.gif" alt="A unit drops onto a trampoline and bounces higher each time while Jump is held" width="360" height="507" loading="lazy" style="max-width:380px"></figure>
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span>You keep your sideways momentum through the bounce.</span></li>
+          <li><i class="coin"></i><span>Holding Jump pumps each bounce 3 m higher.</span></li>
+          <li><i class="coin"></i><span>Physics objects bounce elastically. The mat dips and wobbles, with a springy sound.</span></li>
+        </ul>
+        <h3 style="margin-top:26px">Impact damage</h3>
+        <p>Falls and being thrown into walls share one rule: damage comes from energy past a safe drop of 9 m. A fall from the top of the map costs about 70 HP, and wall hits are capped at 40. A 0.5 s cooldown stops rapid repeat hits, and trampolines never hurt. Shields don't block it, but health boons soak it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="bazooka">
+  <div class="wrap">
+    <div class="when">Morning</div>
+    <h2>The Bazooka: charge, aim the arc, release</h2>
+    <div class="two">
+      <figure><img src="img/bazooka.gif" alt="Charging the bazooka turns the arc preview from yellow to red, then a side view shows the rocket's arc and impact" width="480" height="270" loading="lazy"><figcaption>The arc preview goes from yellow to red as it charges; a side view follows the rocket to impact.</figcaption></figure>
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span>A 2 s charge launches a rocket 12° above the crosshair, with gravity drop. The 3D arc preview shows where it will land and shakes at full power.</span></li>
+          <li><i class="coin"></i><span>Right click or Reload cancels the charge (new <code>cancel_fire</code> input). The camera zooms in while charging.</span></li>
+          <li><i class="coin"></i><span>70 damage on a direct hit, with wide falloff around it. A big push on players and physics objects allows rocket jumps of about 25 m. Synced over the network.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid">
+      <figure><img src="img/bazooka_full.jpg" alt="Full-charge red arc preview from the shoulder view" loading="lazy"><figcaption>Full charge: the preview turns red.</figcaption></figure>
+      <figure><img src="img/bazooka_side.jpg" alt="Side view of the arc preview" loading="lazy"><figcaption>The preview from the side.</figcaption></figure>
+      <figure><img src="img/bazooka_boom.jpg" alt="The rocket explosion near a unit" loading="lazy"><figcaption>The blast.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="feel">
+  <div class="wrap">
+    <div class="when">Morning</div>
+    <h2>Hits land harder: hitstop, hit markers and bigger numbers</h2>
+    <div class="two">
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Hitstop:</b> hits of 15 or more freeze the target for 0.05–0.3 s while keeping its momentum. Hits within 0.08 s are added together, so shotgun pellets count as one. The attacker's weapon animation pauses for the same time. Turrets do it too.</span></li>
+          <li><i class="coin"></i><span><b>Hit markers:</b> a small thin X on the crosshair, red for hits of 40+.</span></li>
+          <li><i class="coin"></i><span><b>Damage numbers:</b> larger and bolder, with a spawn pop and a slower wobble.</span></li>
+          <li><i class="coin"></i><span><b>Also:</b> team-coloured x-ray silhouettes through walls in local matches, a shorter dive-in, Ricochield ricochets steered back toward the shooter, much bigger weapon recoil, and match stings on a Music bus at −6 dB.</span></li>
+        </ul>
+      </div>
+      <figure><img src="img/hitmarker.jpg" alt="A hit marker on the crosshair after shooting a unit" loading="lazy"><figcaption>The hit marker on the crosshair.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<footer class="band alt">
+  <div class="wrap">
+    <p class="note">All captures come from the game, recorded by test scripts on the latest commit (<code>aee3231</code>). The morning screenshots were re-rendered on that commit, so they show the afternoon's HUD changes too.</p>
+  </div>
+</footer>
+
+</body>
+</html>

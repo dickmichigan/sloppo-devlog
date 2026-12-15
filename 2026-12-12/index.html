@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sloppo changes, Dec 12</title>
+<meta name="claude:search" content="A visual changelog for one day of work on a small 3D arena game: weapons that aim at the floor from the shoulder, a cleaner bazooka prediction line, wall impact damage with a bounce, squash and stretch on jumps and landings, IMPACT death tumbles and inventory polish. Animated GIFs and screenshots from the game sit beside short notes on each change. A dev log or patch notes page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12261b;--band:#183223;--deep:#0c1b13;--ink:#eef3ea;--soft:#b9c9b6;--gold:#f2b63d;--orange:#f39a3a;--blue:#7cc6ff;--green:#5fe27a;--red:#ff7a6b;--line:#2b4a36}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f1e4;--band:#e9e4cf;--deep:#1c3626;--ink:#16241a;--soft:#45584a;--gold:#a8730c;--orange:#b85e12;--blue:#1f6fb0;--green:#1f8a3a;--red:#b8362a;--line:#d3ccb0}
+@media(prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--bg:#f4f1e4;--band:#e9e4cf;--deep:#1c3626;--ink:#16241a;--soft:#45584a;--gold:#a8730c;--orange:#b85e12;--blue:#1f6fb0;--green:#1f8a3a;--red:#b8362a;--line:#d3ccb0}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+h3{font-size:22px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+img{max-width:100%;height:auto;display:block;border-radius:10px}
+a{color:var(--gold)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--band)}
+.hero{background:var(--deep);color:#eef3ea}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{color:#c9d8c5;font-size:18px}
+.hero .gif img{border:3px solid #f2b63d;box-shadow:0 0 40px rgba(242,182,61,.25)}
+.commits{display:grid;gap:10px;margin-top:18px}
+.commit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.commit code{font:600 14px ui-monospace,Consolas,monospace;color:#f2b63d}
+.commit span{color:#eef3ea}
+.commit small{grid-column:2;color:#9fb39b;font-size:14px}
+nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);background:var(--deep);border-top:1px solid #23402e;position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;color:#eef3ea;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:999px;background:#1d3a28;min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:#f2b63d;color:#12261b;outline:none}
+@media(max-width:900px){nav.scroll{position:static}}
+.scroll{overflow-x:auto}
+.lead{font-size:18px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start;margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+figure{margin:0}
+figcaption{font-size:14.5px;color:var(--soft);margin-top:8px;line-height:1.45}
+.rules{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.rules li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe6a6,#f2b63d 55%,#a8730c);margin-top:4px;box-shadow:0 0 0 2px rgba(242,182,61,.25)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:16px 0 4px}
+.stat b{display:block;font:800 34px/1 "Baloo 2",Nunito,sans-serif;color:var(--gold)}
+.stat span{font-size:14px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+.issues{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.issues li{border-left:4px solid var(--red);padding:4px 0 4px 14px}
+.issues li.ok{border-color:var(--soft)}
+@media(max-width:760px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="devlog-bar" style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px max(5vw,16px);background:#07131b;font:700 15px Nunito,system-ui,sans-serif"><b style="color:#f2b63d;margin-right:auto">Sloppo devlog</b><a style="color:#eef4f6;text-decoration:none;padding:8px 12px;border-radius:999px;background:#18303d;min-height:40px;display:inline-flex;align-items:center" href="../">All updates</a><a style="color:#eef4f6;text-decoration:none;padding:8px 12px;border-radius:999px;background:#18303d;min-height:40px;display:inline-flex;align-items:center" href="../2026-12-11/">← Dec 11</a><a style="color:#eef4f6;text-decoration:none;padding:8px 12px;border-radius:999px;background:#18303d;min-height:40px;display:inline-flex;align-items:center" href="../2026-12-13/">Dec 13 →</a></div>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Sloppo, December 12: weapons that aim at the floor, wall hits and squash and stretch</h1>
+      <p>One commit today. Weapons now stay held at the shoulder and point their barrel at the crosshair, even at the floor by your feet. Walls hurt when you're thrown into them, the body squashes and stretches, and the hopper got a round of polish.</p>
+      <div class="commits">
+        <div class="commit"><code>a4bbee0</code><span>Weapon aiming, wall impacts, squash and stretch, and hopper polish</span><small>12:26, 17 files, +800 / −107 lines</small></div>
+      </div>
+    </div>
+    <figure class="gif">
+      <img src="img/aim.gif" alt="The bazooka sweeps from aiming level to aiming at the floor and back; it stays at the shoulder, slides back toward the camera and keeps its barrel on the crosshair" width="480" height="270">
+      <figcaption style="color:#9fb39b">Aiming from level down to the floor and back: the bazooka slides back and keeps its barrel on the crosshair.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#aiming">Aiming down</a>
+  <a href="#line">Prediction line</a>
+  <a href="#walls">Wall impacts</a>
+  <a href="#squash">Squash and stretch</a>
+  <a href="#deaths">IMPACT deaths</a>
+  <a href="#hopper">Hopper</a>
+  <a href="#issues">Known issues</a>
+</nav>
+
+<section class="band" id="aiming">
+  <div class="wrap">
+    <h2>Weapons aim at the floor from the shoulder</h2>
+    <p class="lead">Before, the bazooka stayed nearly level when you looked down, so it seemed to aim upward. Now every weapon points its barrel at what the crosshair is on.</p>
+    <div class="two">
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Held at the shoulder:</b> the butt stays toward the camera and the gun turns about its usual holster spot.</span></li>
+          <li><i class="coin"></i><span><b>Slides back for close targets:</b> when the muzzle would be within 0.8 m of the target, the whole gun slides back along your view, up to 2 m.</span></li>
+          <li><i class="coin"></i><span><b>Butt angled down:</b> while sliding back, the gun also drops toward the shoulder, so small guns don't rise into the middle of the screen.</span></li>
+          <li><i class="coin"></i><span><b>No barrel-up tip aiming down:</b> the slight upward tilt fades out as you look down.</span></li>
+          <li><i class="coin"></i><span><b>Eased over ledges:</b> when the aim point jumps farther away (peeking over an edge), the gun eases there over about a second. Peak gun speed went from 17–24 m/s in one frame to 1.8 m/s. Closer targets still move it out of the way fast.</span></li>
+        </ul>
+        <p class="note" style="margin-top:14px">Tunables in <code>weapon_view.gd</code>: <code>muzzle_clearance</code>, <code>max_pull_back</code>, <code>pull_back_drop</code>, <code>pull_back_speed</code>, <code>aim_depth_speed</code>.</p>
+      </div>
+      <figure>
+        <img src="img/ledge.gif" alt="Aiming down with the shotgun while walking to the edge of a raised platform; the gun eases forward and down as the ground drops away" width="480" height="270" loading="lazy">
+        <figcaption>Walking to a ledge while aiming down: the shotgun eases forward as the ground drops away, instead of snapping.</figcaption>
+      </figure>
+    </div>
+    <div class="grid">
+      <figure><img src="img/aim_shotgun.gif" alt="The shotgun sweeps from level to the floor and back" loading="lazy"><figcaption>The shotgun slides back less than the bazooka and drops toward the shoulder.</figcaption></figure>
+      <figure><img src="img/bazooka_down_before.jpg" alt="Before: the bazooka looks level while aiming 34 degrees down" loading="lazy"><figcaption>Before, aiming 34° down: the bazooka looked level.</figcaption></figure>
+      <figure><img src="img/bazooka_down_after.jpg" alt="After: the bazooka points down at the crosshair" loading="lazy"><figcaption>After, same aim: the barrel points at the crosshair.</figcaption></figure>
+      <figure><img src="img/shotgun_down.jpg" alt="The shotgun aimed 80 degrees down with its butt angled toward the bottom of the screen" loading="lazy"><figcaption>Shotgun at 80° down, butt angled toward the shoulder.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="line">
+  <div class="wrap">
+    <h2>A cleaner bazooka prediction line</h2>
+    <p class="lead">The line is a bit shorter and thicker, sits behind the bazooka instead of on top of it, and fades out before it reaches walls and floors.</p>
+    <div class="two">
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Size:</b> 0.65 s of flight instead of 0.8, and 0.1–0.38 m wide instead of 0.07–0.3.</span></li>
+          <li><i class="coin"></i><span><b>Behind the model:</b> the line is depth-tested now, so the bazooka covers it.</span></li>
+          <li><i class="coin"></i><span><b>Stops before surfaces:</b> it ends 0.6 m short of where the path hits, and earlier if its width would graze a wall on the way. Applies to every weapon with a prediction line.</span></li>
+          <li><i class="coin"></i><span><b>Full charge:</b> the line no longer warbles. The whole bazooka shakes instead, and the line moves with it because it starts at the muzzle.</span></li>
+        </ul>
+      </div>
+      <figure>
+        <img src="img/charge.gif" alt="Holding fire with the bazooka: the coin goes in, the line grows, the model shakes at full charge, then the rocket fires" width="480" height="270" loading="lazy">
+        <figcaption>Charging to full: the model shakes while the line stays clean, then the rocket fires on release.</figcaption>
+      </figure>
+    </div>
+    <div class="grid">
+      <figure><img src="img/line_before.jpg" alt="Before: a thin line drawn over the bazooka" loading="lazy"><figcaption>Before: thin, and drawn over the bazooka.</figcaption></figure>
+      <figure><img src="img/line_after.jpg" alt="After: a thicker line coming out from behind the bazooka's muzzle" loading="lazy"><figcaption>After: thicker, starting behind the muzzle.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="walls">
+  <div class="wrap">
+    <h2>Getting thrown into a wall hurts, and bounces you off</h2>
+    <p class="lead">Self-rocket blasts near a wall now deal IMPACT damage, while your own movement stays safe.</p>
+    <div class="two">
+      <div>
+        <div class="stats">
+          <div class="stat"><b>15 m/s</b><span>wall damage threshold (was 26)</span></div>
+          <div class="stat"><b>0.45 s</b><span>grace after a wall jump</span></div>
+          <div class="stat"><b>28 HP</b><span>self-rocket from 5 m into a wall</span></div>
+        </div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Safe:</b> running plus a jump plus a shotgun's kickback (14.2 m/s), chimney wall jumps (about 8 m/s), and dashes, which never cause wall damage.</span></li>
+          <li><i class="coin"></i><span><b>Hurts:</b> a self-rocket from about 5.5 m or closer that throws you into a wall.</span></li>
+          <li><i class="coin"></i><span><b>Bounce-off:</b> a painful wall hit knocks you back at 4.5 m/s, blocks wall grabs for 0.5 s and doesn't give stamina back.</span></li>
+        </ul>
+      </div>
+      <figure>
+        <img src="img/wall.gif" alt="A self-rocket throws the player into a wall; a 28 damage number appears and the player bounces back off" width="480" height="270" loading="lazy">
+        <figcaption>A self-rocket into the wall: 28 damage, then the bounce-off instead of a wall grab.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="squash">
+  <div class="wrap">
+    <h2>Squash and stretch on jumps and landings</h2>
+    <div class="two">
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Ground jump:</b> none.</span></li>
+          <li><i class="coin"></i><span><b>Air jumps</b> stretch the body hard (0.42), and <b>wall jumps</b> stretch it a bit less (0.32). It's applied above the flip spin, so the spin doesn't override it.</span></li>
+          <li><i class="coin"></i><span><b>Landings</b> squash between 0.14 and 0.38 by landing speed, plus more for fall damage taken, up to 0.68. A damaging landing does one combined squash at impact.</span></li>
+          <li><i class="coin"></i><span><b>Air tilt:</b> the body leans up to 9° toward your input while airborne. Other players lean toward the way they're moving.</span></li>
+        </ul>
+      </div>
+      <figure>
+        <img src="img/squash.gif" alt="The player jumps, air jumps with a flip and stretch, lands, then drops from high up and squashes hard on landing" width="480" height="270" loading="lazy">
+        <figcaption>A jump, an air jump with its stretch, then a drop from 14 m and the hard-landing squash.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="deaths">
+  <div class="wrap">
+    <h2>IMPACT deaths fly off and tumble</h2>
+    <div class="two">
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Knockback:</b> about 10 times stronger than before (1.2 → 11.7).</span></li>
+          <li><i class="coin"></i><span><b>Angle variance:</b> the body flies off within 35° of the surface's normal, so it can move sideways relative to the hit.</span></li>
+          <li><i class="coin"></i><span><b>Random tumble:</b> spin on any or all three axes.</span></li>
+        </ul>
+      </div>
+      <figure>
+        <img src="img/impact.gif" alt="The player falls from high up, dies on landing and the ragdoll tumbles away across the floor" width="480" height="270" loading="lazy">
+        <figcaption>A lethal landing: the ragdoll is thrown off at an angle and tumbles.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="hopper">
+  <div class="wrap">
+    <h2>Hopper and token polish</h2>
+    <div class="two">
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>One press:</b> taking over an item and the first coin activation both fire on the same press, 0.22 s after the coin slams in.</span></li>
+          <li><i class="coin"></i><span><b>Slam dip:</b> the coin slamming in pushes the card down 19 px, then it springs back over 0.53 s.</span></li>
+          <li><i class="coin"></i><span><b>Scrap anything:</b> holding Reload for 1 s destroys the held item, coin or not. With no coin in it, none is spent.</span></li>
+          <li><i class="coin"></i><span><b>Faster gap close:</b> the hopper closes the gap 0.1 s after an item is destroyed.</span></li>
+          <li><i class="coin"></i><span><b>Fixes:</b> scroll-wheel input is accumulated, the coin no longer twitches while an item shifts, and the selection stays on slot 1 when the held item is pushed out.</span></li>
+          <li><i class="coin"></i><span><b>Bonus tokens</b> are fully opaque with star sparkles in the world, and sparkle with a fainter glow in the HUD.</span></li>
+          <li><i class="coin"></i><span><b>Held BOONs</b> are 30% opacity with particles off, to show they can't be used.</span></li>
+          <li><i class="coin"></i><span><b>Also:</b> the fatigue effect is half as strong, and a trampoline's base bounce is 2.5 jumps high.</span></li>
+        </ul>
+      </div>
+      <figure>
+        <img src="img/slam.gif" alt="The coin slams into the pistol card, which dips and springs back; the pistol fires; then Reload is held and the pistol is scrapped" width="420" height="176" loading="lazy">
+        <figcaption>The slam dip and the shot that follows, then holding Reload to scrap the pistol.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="issues">
+  <div class="wrap">
+    <h2>Known issues</h2>
+    <p class="lead">These tests still fail. The first two also fail with today's weapon change switched off.</p>
+    <ul class="issues">
+      <li><b>Ricochet:</b> the target's Ricochield often isn't up when the test fires, so only 11 of 40 shots reflected back (the test wants 70%).</li>
+      <li><b>Hover:</b> the "no judder rising fast" check passes on some runs and fails on others.</li>
+      <li><b>Rocket kills:</b> 1 of 24 death ragdolls fell through the floor at one spot. This test hadn't been run since the knockback changes.</li>
+      <li class="ok"><b>Expected:</b> the 4 arena bot routes accepted at a 70% wall slide, and the trampoline test, which still expects the old bounce height.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>

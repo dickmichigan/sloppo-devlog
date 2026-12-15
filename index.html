@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sloppo devlog</title>
+<meta name="description" content="Update notes for Sloppo, a small turn-based 3D arena game: every update day with GIFs and screenshots from the game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f2230;--band:#14303f;--deep:#0a1822;--ink:#eef4f6;--soft:#b5c8d0;--gold:#f2b63d;--sea:#5fd0e6;--line:#26485a}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#eef5f6;--band:#e0ecee;--deep:#0f2532;--ink:#12212a;--soft:#43575f;--gold:#9c6a08;--sea:#16798b;--line:#c7d8dc}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(26px,3.2vw,36px);margin:4px 0 8px}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--deep);color:#eef4f6;padding:clamp(32px,5vw,72px) max(5vw,16px) clamp(24px,3vw,40px)}
+header p{color:#c6d7de;font-size:18px;max-width:62ch;margin:12px 0 0}
+header .latest{display:inline-flex;margin-top:20px;padding:12px 20px;border-radius:999px;background:#f2b63d;color:#0a1822;font-weight:800;text-decoration:none;min-height:44px;align-items:center}
+nav{display:flex;gap:8px;padding:12px max(5vw,16px);background:var(--deep);border-top:1px solid #1e3a4a;position:sticky;top:0;z-index:5;overflow-x:auto}
+nav a{flex:none;color:#eef4f6;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;background:#1a3646;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:#5fd0e6;color:#0a1822;outline:none}
+@media(max-width:900px){nav{position:static}}
+main{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.post{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(20px,3vw,36px) 0;border-bottom:1px solid var(--line)}
+.post:last-child{border-bottom:0}
+.post .pic{display:block;border-radius:12px;overflow:hidden;border:3px solid var(--line);transition:border-color .15s}
+.post .pic:hover,.post .pic:focus-visible{border-color:var(--sea);outline:none}
+.date{font-weight:800;color:var(--gold);font-size:15px}
+.meta{font-size:14px;color:var(--soft);margin-top:4px}
+.post p{color:var(--soft);margin:0 0 14px;max-width:62ch}
+.read{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--band);font-weight:800;text-decoration:none;border:2px solid var(--line)}
+.read:hover,.read:focus-visible{border-color:var(--sea);outline:none}
+@media(max-width:760px){.post{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px;background:var(--band)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Sloppo devlog</h1>
+    <p>Sloppo is a small turn-based 3D arena game: two teams of capsule units take turns to fight across a flooded arena of spires, islands and trampolines. These are the update notes, with GIFs and screenshots straight from the game.</p>
+    <a class="latest" href="2026-12-14/">Read the latest update</a>
+  </div>
+</header>
+<nav aria-label="Update days" id="days"></nav>
+<main><div class="wrap" id="posts"></div></main>
+<footer><div class="wrap">Newest first. Each update opens on its own page, with links to the days before and after.</div></footer>
+<script>
+{
+const posts=[
+{d:"2026-12-14",label:"Dec 14",title:"Water, faces and real matches",commits:21,media:15,summary:"The arena now sits in water under a day-to-night sky. Two new items arrived, the Umbrella Hat and Iron Boots, plus the Mystery Box. Matches got lettered units with faces and beady eyes, a fixed turn order, pause and tactical vision. A performance pass removed the big stall on water deaths."},
+{d:"2026-12-13",label:"Dec 13",title:"A new map, a grappling hook and bullet time",commits:10,media:14,summary:"The arena was rebuilt as a big box of spires and floating islands with a museum of every item on top. Two new TECH items arrived: a grappling hook that zips, rams and vaults ledges, and BULLET TIME. Before that came the Propain jetpack, roller skates, kill letters and a lot of movement tuning."},
+{d:"2026-12-12",label:"Dec 12",title:"Weapons that aim at the floor, wall hits and squash and stretch",commits:1,media:13,summary:"Weapons now stay held at the shoulder and point their barrel at the crosshair, even at the floor by your feet. Walls hurt when you're thrown into them, the body squashes and stretches, and the hopper got a round of polish."},
+{d:"2026-12-11",label:"Dec 11",title:"Action tokens, floating HUDs and a new arena",commits:2,media:21,summary:"The morning rebuilt the arena and added trampolines, impact damage, hitstop and the Bazooka. The afternoon added the action token system, floating unit HUDs and damage numbers coloured by health pool."}];
+document.getElementById('days').innerHTML=posts.map(p=>`<a href="#u${p.d}">${p.label}</a>`).join('');
+document.getElementById('posts').innerHTML=posts.map(p=>`
+<article class="post" id="u${p.d}">
+  <a class="pic" href="${p.d}/" aria-label="Open the ${p.label} update"><img src="thumbs/${p.d}.jpg" alt="" width="640" height="360" loading="lazy"></a>
+  <div>
+    <div class="date">${p.label}, 2026</div>
+    <h2><a href="${p.d}/" style="text-decoration:none">${p.title}</a></h2>
+    <div class="meta">${p.commits} commit${p.commits==1?'':'s'} · ${p.media} GIFs and screenshots</div>
+    <p style="margin-top:10px">${p.summary}</p>
+    <a class="read" href="${p.d}/">Read the update</a>
+  </div>
+</article>`).join('');
+}
+</script>
+</body>
+</html>

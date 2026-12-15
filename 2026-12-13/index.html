@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sloppo changes, Dec 13</title>
+<meta name="claude:search" content="A visual changelog for a small 3D arena game: a rebuilt map with spires, floating islands and a museum of every item, a grappling hook that zips, rams and vaults ledges, bullet-time slow motion, a rocket jetpack, roller skates and kill letters. Animated GIFs and screenshots from the game sit beside short notes on each change. A dev log or patch notes page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12261b;--band:#183223;--deep:#0c1b13;--ink:#eef3ea;--soft:#b9c9b6;--gold:#f2b63d;--purple:#b98cff;--line:#2b4a36;--red:#ff7a6b}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f1e4;--band:#e9e4cf;--deep:#1c3626;--ink:#16241a;--soft:#45584a;--gold:#a8730c;--purple:#6b3fb8;--line:#d3ccb0;--red:#b8362a}
+@media(prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--bg:#f4f1e4;--band:#e9e4cf;--deep:#1c3626;--ink:#16241a;--soft:#45584a;--gold:#a8730c;--purple:#6b3fb8;--line:#d3ccb0;--red:#b8362a}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+h3{font-size:22px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+img{max-width:100%;height:auto;display:block;border-radius:10px}
+code{font:600 14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--band)}
+.hero{background:var(--deep);color:#eef3ea}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{color:#c9d8c5;font-size:18px}
+.hero .gif img{border:3px solid #f2b63d;box-shadow:0 0 40px rgba(242,182,61,.25)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:16px 0 4px}
+.stat b{display:block;font:800 34px/1 "Baloo 2",Nunito,sans-serif;color:#f2b63d}
+.stat span{font-size:14px;color:#9fb39b}
+.commits{display:grid;gap:8px;margin-top:18px}
+.commit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:baseline}
+.commit code{color:#f2b63d}
+.commit span{color:#eef3ea;font-size:15px}
+.commit small{grid-column:2;color:#9fb39b;font-size:13.5px}
+details.more{margin-top:10px;color:#c9d8c5}
+details.more summary{cursor:pointer;font-weight:700;color:#f2b63d;min-height:44px;display:flex;align-items:center}
+nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);background:var(--deep);border-top:1px solid #23402e;position:sticky;top:0;z-index:5;overflow-x:auto}
+nav.scroll a{flex:none;color:#eef3ea;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:999px;background:#1d3a28;min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:#f2b63d;color:#12261b;outline:none}
+@media(max-width:900px){nav.scroll{position:static}}
+.lead{font-size:18px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start;margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+figure{margin:0}
+figcaption{font-size:14.5px;color:var(--soft);margin-top:8px;line-height:1.45}
+.rules{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.rules li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe6a6,#f2b63d 55%,#a8730c);margin-top:4px;box-shadow:0 0 0 2px rgba(242,182,61,.25)}
+.coin.p{background:radial-gradient(circle at 35% 35%,#eadcff,#b98cff 55%,#6b3fb8);box-shadow:0 0 0 2px rgba(185,140,255,.3)}
+.figs{display:flex;flex-wrap:wrap;gap:10px 30px;margin:14px 0 6px}
+.figs div b{display:block;font:800 30px/1 "Baloo 2",Nunito,sans-serif;color:var(--gold)}
+.figs div span{font-size:14px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+.issues{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.issues li{border-left:4px solid var(--red);padding:4px 0 4px 14px}
+.issues li.ok{border-color:var(--soft)}
+@media(max-width:760px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="devlog-bar" style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px max(5vw,16px);background:#07131b;font:700 15px Nunito,system-ui,sans-serif"><b style="color:#f2b63d;margin-right:auto">Sloppo devlog</b><a style="color:#eef4f6;text-decoration:none;padding:8px 12px;border-radius:999px;background:#18303d;min-height:40px;display:inline-flex;align-items:center" href="../">All updates</a><a style="color:#eef4f6;text-decoration:none;padding:8px 12px;border-radius:999px;background:#18303d;min-height:40px;display:inline-flex;align-items:center" href="../2026-12-12/">← Dec 12</a><a style="color:#eef4f6;text-decoration:none;padding:8px 12px;border-radius:999px;background:#18303d;min-height:40px;display:inline-flex;align-items:center" href="../2026-12-14/">Dec 14 →</a></div>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Sloppo, December 13: a new map, a grappling hook and bullet time</h1>
+      <p>Ten commits since the last page. The arena was rebuilt as a big 3:2 box of spires and floating islands with a museum of every item on top. Two new TECH items arrived: a grappling hook that zips, rams and vaults ledges, and BULLET TIME. Before that came the Propain jetpack, roller skates, kill letters and a lot of movement tuning.</p>
+      <div class="stats">
+        <div class="stat"><b>10</b><span>commits</span></div>
+        <div class="stat"><b>263</b><span>files changed</span></div>
+        <div class="stat"><b>+19,992</b><span>lines added (−1,075)</span></div>
+      </div>
+      <details class="more">
+        <summary>All ten commits</summary>
+        <div class="commits">
+          <div class="commit"><code>3a78a26</code><span>Propain jetpack, kill letters and flips, shake and judder polish</span><small>Dec 12, 23:44 · +3,776 / −103</small></div>
+          <div class="commit"><code>6949b56</code><span>Code-health pass</span><small>Dec 13, 07:50 · +20 / −103</small></div>
+          <div class="commit"><code>decfe09</code><span>Jetpack flies at the crosshair point, rams refill stamina; tests moved into tests/</span><small>08:44 · +7,217 / −6</small></div>
+          <div class="commit"><code>e598aac</code><span>Roller skates, variable jump height, a 5th item slot; air and weapon tuning</span><small>12:04 · +1,920 / −136</small></div>
+          <div class="commit"><code>631c480</code><span>Killcam throw, knocked units hurt on walls, see-through glow, double jump +15%</span><small>12:33 · +318 / −12</small></div>
+          <div class="commit"><code>d777915</code><span>See-through glow: smaller, more opaque</span><small>12:35 · +3 / −3</small></div>
+          <div class="commit"><code>6541254</code><span>Map overhaul, BULLET TIME and GRAPPLING HOOK, jetpack flight polish</span><small>15:44 · +5,868 / −982</small></div>
+          <div class="commit"><code>678975b</code><span>Grappling hook ledge snapping and vault</span><small>15:58 · +266 / −6</small></div>
+          <div class="commit"><code>21229a3</code><span>Grappling hook sounds and ledge fixes</span><small>16:18 · +737 / −8</small></div>
+          <div class="commit"><code>58ef8a1</code><span>Rope whip on latch; ten more grappling hooks on the map</span><small>16:46 · +152 / −1</small></div>
+        </div>
+      </details>
+    </div>
+    <figure class="gif">
+      <img src="img/flyover.gif" alt="The camera circles high above the new arena: pale blue grid walls, tall spires with spiralling slabs, floating blue islands and the white museum platform near the ceiling" width="560" height="315">
+      <figcaption style="color:#9fb39b">A flyover of the rebuilt arena. The white slab near the top is the museum.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#map">The map</a>
+  <a href="#hook">Grappling hook</a>
+  <a href="#ledges">Ledge vaults</a>
+  <a href="#bullet">Bullet time</a>
+  <a href="#jetpack">Jetpack</a>
+  <a href="#skates">Skates and jumps</a>
+  <a href="#deaths">Deaths</a>
+  <a href="#matches">Matches</a>
+  <a href="#issues">Known issues</a>
+</nav>
+
+<section class="band" id="map">
+  <div class="wrap">
+    <h2>A rebuilt arena</h2>
+    <p class="lead">The level generator was rewritten around a bigger, taller box. Everything is placed so jumps are trickier and the gaps longer, with movement items where the big gaps and high perches are.</p>
+    <div class="figs">
+      <div><b>408 × 272 m</b><span>floor (3:2)</span></div>
+      <div><b>102 m</b><span>ceiling</span></div>
+      <div><b>9</b><span>spires</span></div>
+      <div><b>20</b><span>floating islands</span></div>
+      <div><b>81</b><span>pickups, 20 tokens</span></div>
+    </div>
+    <div class="two">
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Walls:</b> pale blue with a grid texture (a new triplanar shader), 51 m high, with invisible walls above up to the ceiling.</span></li>
+          <li><i class="coin"></i><span><b>Spires:</b> a slab every 6 m spiralling round a core, with a step between, up to a crown. The Hub in the middle reaches 84 m.</span></li>
+          <li><i class="coin"></i><span><b>Getting up:</b> wall-jump chimneys up the island sides, wall-jump corridors bridging gaps between islands, ground trampolines and lifts.</span></li>
+          <li><i class="coin"></i><span><b>Launch decks:</b> trampolines can now be mounted on walls. Run into one on a deck and it throws you out across the gap.</span></li>
+          <li><i class="coin"></i><span><b>Cover:</b> short, medium and tall walls, crates and low stones across the ground, and two walls on every island.</span></li>
+          <li><i class="coin"></i><span><b>Movement items:</b> jetpacks at the long gaps and under the high vantage points, skates on the flats, and 14 grappling hooks spread around.</span></li>
+        </ul>
+        <p class="note" style="margin-top:14px">The generator checks every surface can be reached, nothing overlaps, and no spawn point sits on a pickup. It also writes a top-down sketch to <code>tools/level_gen/map_preview.png</code>.</p>
+      </div>
+      <figure>
+        <img src="img/map_ground.jpg" alt="Ground-level view among red and grey wall-jump walls, with spires and floating islands overhead" width="960" height="540" loading="lazy">
+        <figcaption>From the ground: wall-jump walls, spires and islands overhead.</figcaption>
+      </figure>
+    </div>
+    <h3>The museum</h3>
+    <div class="two">
+      <figure>
+        <img src="img/museum_spawn.jpg" alt="The player on the white museum platform with a row of glowing item pickups behind them" width="960" height="540" loading="lazy">
+        <figcaption>Solo and warm-up start here, among one of every item.</figcaption>
+      </figure>
+      <div>
+        <p>A big white platform just under the ceiling, above the Hub. It shows one of every item on a grid of 20 spots, so there's room for 8 more items as they're added.</p>
+        <p>Solo test and online warm-up spawn here. Match units never do; they spawn on the islands. Step off the edge to drop onto the Hub's crown without damage, and a lift brings you back up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="hook">
+  <div class="wrap">
+    <h2>The grappling hook</h2>
+    <p class="lead">A TECH item with 3 charges. Shoot the hook up to 60 m along the crosshair, hang for 0.3 s, then zip there at up to 46 m/s.</p>
+    <div class="two">
+      <figure>
+        <img src="img/grapple_zip.gif" alt="First-person view: the purple bracket reticle locks onto a wall, the hook fires, the camera zooms in, then widens as the player zips across and sticks to the wall" width="560" height="315" loading="lazy">
+        <figcaption>Hook, hang, zip and stick, from your view: zoom in on contact, then one smooth zoom out with the camera pushing in.</figcaption>
+      </figure>
+      <div>
+        <ul class="rules">
+          <li><i class="coin p"></i><span><b>Reticle:</b> a small rotating purple bracket round the crosshair while it's selected or ready. Faint and smaller with nothing in range, solid with a quick pop when it finds something.</span></li>
+          <li><i class="coin p"></i><span><b>Snaps to units:</b> a unit within 5° of the crosshair, in sight, is hooked instead, and the bracket jumps onto it. Latching in deals 10 damage.</span></li>
+          <li><i class="coin p"></i><span><b>On the hook:</b> you brake to a stop, animations ease to a pause, the body squashes, the rope whips with sine waves for a few frames and a purple ring and sparks burst at the hook.</span></li>
+          <li><i class="coin p"></i><span><b>The zip:</b> speeds up ever faster. The body leans along the rope so it leaves the top of the head, and stretches taller as it goes.</span></li>
+          <li><i class="coin p"></i><span><b>Arriving:</b> no impact damage, and you stick to a wall with a soft ring and a thump. Every wall grab now gets that ring.</span></li>
+          <li><i class="coin p"></i><span><b>Letting go:</b> Jump mid-zip gives a free air jump that keeps the speed, even with no stamina. Tapping Shift or Fire lets go without the jump.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="two">
+      <div>
+        <h3 style="margin-top:0">Ramming</h3>
+        <p>Zipping into a unit ends like a jetpack impact without the blast: you stop dead, pass through it for a moment, bounce back with a lift and backflip. The unit takes normal collision damage, with sparks and a thud.</p>
+        <p class="note">Sounds were synthesized for firing, the winch, the wall stick, the vault and letting go (<code>tools/audio/grapple_sounds.py</code>). The latch reuses the token-shatter sound, pitched up.</p>
+      </div>
+      <figure>
+        <img src="img/grapple_ram.gif" alt="Side view: the player hooks a dummy unit, zips into it, bounces back with a backflip while the dummy is shoved away" width="560" height="315" loading="lazy">
+        <figcaption>Hooking a unit and ramming it: the bounce back and backflip.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ledges">
+  <div class="wrap">
+    <h2>Ledge hooks and vaults</h2>
+    <p class="lead">The hook also looks for hard, square ledges near the crosshair: the top lip of a face with a flat top and room to stand. Reaching one vaults you over it.</p>
+    <div class="two">
+      <figure>
+        <img src="img/ledge_vault.gif" alt="Side view: the player hooks the top lip of a blue platform, zips up to it and vaults over the edge with a front flip onto the top" width="560" height="315" loading="lazy">
+        <figcaption>A ledge hook: up to the lip, then a front-flip vault onto the top.</figcaption>
+      </figure>
+      <div>
+        <ul class="rules">
+          <li><i class="coin p"></i><span><b>Reticle:</b> the bracket turns into two lines along the edge, the longer one over the lip. It tracks the edge without lag once locked.</span></li>
+          <li><i class="coin p"></i><span><b>The vault:</b> up over the lip with extra lift, a little forward push, a front flip and a short rising whistle. All stamina comes back.</span></li>
+          <li><i class="coin p"></i><span><b>Always a vault:</b> from below, level or well above the ledge, a ledge hook never ends in a wall stick.</span></li>
+          <li><i class="coin p"></i><span><b>Thin platforms count:</b> 0.5 m spire floors and stacked platforms work.</span></li>
+        </ul>
+        <figure style="margin-top:16px">
+          <img src="img/ledge_reticle_zoom.jpg" alt="Close-up of the crosshair with two purple lines along a platform's top edge" width="680" height="384" loading="lazy">
+          <figcaption>The ledge reticle, zoomed in.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="bullet">
+  <div class="wrap">
+    <h2>BULLET TIME</h2>
+    <p class="lead">A stopwatch TECH item with 3 charges. Each one slows the game to 35% for 4 seconds while you aim freely.</p>
+    <div class="two">
+      <figure>
+        <img src="img/bullet_time.gif" alt="First-person view with a purple vignette in the screen corners while the player sprays an SMG at three dummies in slow motion" width="560" height="315" loading="lazy">
+        <figcaption>Slow motion with the SMG: the purple corners ripple while it runs.</figcaption>
+      </figure>
+      <div>
+        <ul class="rules">
+          <li><i class="coin p"></i><span><b>Accuracy:</b> hitscan guns are 90% tighter, though shotgun and SMG shots still scatter a little, and crosshair bloom only grows to 35% of its maximum.</span></li>
+          <li><i class="coin p"></i><span><b>Looks:</b> a purple vignette with a light ripple distortion creeps in from the corners.</span></li>
+          <li><i class="coin p"></i><span><b>Ending:</b> after 4 real seconds, or early if you go down or your turn ends. A killcam's own slow motion takes over while it plays.</span></li>
+        </ul>
+        <figure style="margin-top:16px">
+          <img src="img/bullet_time_pickup.jpg" alt="The BULLET TIME pickup: a purple stopwatch with two brass bullets streaking past its dial" width="960" height="540" loading="lazy">
+          <figcaption>The pickup: a stopwatch with two bullets streaking past.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="jetpack">
+  <div class="wrap">
+    <h2>The Propain jetpack</h2>
+    <p class="lead">The first TECH item. Hold Shift to hover and charge for 3 seconds (3, 2, 1), then rocket in a dead straight line toward the point under the crosshair.</p>
+    <div class="two">
+      <figure>
+        <img src="img/jetpack.gif" alt="First-person view: the jetpack charges with a 3-2-1 countdown and growing flame, then the player rockets forward with fire pouring out of the tank and wind lines streaming past" width="560" height="315" loading="lazy">
+        <figcaption>Charge, countdown and flight, with the new fire plume.</figcaption>
+      </figure>
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Impacts:</b> crashing or ramming sets off a small blast (50% bigger than at first) that hurts others, and you bounce cleanly back with a backflip. Rams refill all stamina.</span></li>
+          <li><i class="coin"></i><span><b>Flight look:</b> the body leans forward into it, the camera dollies closer and keeps you off to the left, and a big plume of fire and fireballs pours out of the tank.</span></li>
+          <li><i class="coin"></i><span><b>Charge look:</b> a soft camera zoom, the body leaning in and the tank squashing a little on your back.</span></li>
+        </ul>
+        <figure style="margin-top:16px">
+          <img src="img/jetpack_flight.jpg" alt="Side view of the player flying low over the ground with a long orange fire plume behind" width="960" height="540" loading="lazy">
+          <figcaption>Flight from the side.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="skates">
+  <div class="wrap">
+    <h2>Roller skates, jumps and the hopper</h2>
+    <div class="two">
+      <figure>
+        <img src="img/skates.gif" alt="The player skates fast across the ground with speed lines, then jumps and keeps the speed through the air" width="560" height="315" loading="lazy">
+        <figcaption>Skating across the ground and jumping with the speed carried.</figcaption>
+      </figure>
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Roller skates (BOON):</b> about twice the top speed with slippery steering, more knockback, a longer wall slide, and the speed carried through jumps. Extra pairs stack.</span></li>
+          <li><i class="coin"></i><span><b>Variable jumps:</b> tap for a short hop, hold for 0.2 s for the full jump. The full jump and double jump are each 15% higher.</span></li>
+          <li><i class="coin"></i><span><b>Movement:</b> base speed is 8% faster than before and jumps push 20% harder toward where you're steering.</span></li>
+          <li><i class="coin"></i><span><b>Wall jumps:</b> a backflip when looking at the wall or standing still on it, otherwise a front flip.</span></li>
+          <li><i class="coin"></i><span><b>Five item slots:</b> a 5th slot on key 5, and the HUDs fit five.</span></li>
+          <li><i class="coin"></i><span><b>Weapons:</b> bazooka damage −25% with stronger self-knockback, SMG damage −20% with knockback +15%.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="deaths">
+  <div class="wrap">
+    <h2>Kill letters and deaths</h2>
+    <p class="lead">A kill plays a death camera with a big 3D caption (GLOCKED, RAMMED and so on) that the body tumbles into.</p>
+    <div class="grid">
+      <figure><img src="img/kill_letters.jpg" alt="Death camera: large white 3D letters above a tumbling body in a spray of red particles" loading="lazy"><figcaption>The kill letters, with an x-ray pass so they read through walls.</figcaption></figure>
+      <figure><img src="img/kill_letters_b.jpg" alt="Later in the same death camera: the letters fill the top of the screen" loading="lazy"><figcaption>Later in the same death camera.</figcaption></figure>
+    </div>
+    <ul class="rules">
+      <li><i class="coin"></i><span><b>Killcam throw:</b> killed units are thrown extra up and back, so they reach the letters more often.</span></li>
+      <li><i class="coin"></i><span><b>Wall hits:</b> knocked units are hurt by walls at a lower speed and no longer grab them to escape the damage.</span></li>
+      <li><i class="coin"></i><span><b>See-through glow:</b> units hidden behind walls get a soft team-colour glow that fades in past 10 m and grows with distance, so far units stay visible.</span></li>
+      <li><i class="coin"></i><span><b>Flips and shakes:</b> longer, easing flips that stop on contact, and camera shakes that rotate the view in place.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt" id="matches">
+  <div class="wrap">
+    <h2>Match settings</h2>
+    <div class="figs">
+      <div><b>5</b><span>units per player (was 3)</span></div>
+      <div><b>40 s</b><span>turn timer (was 30)</span></div>
+      <div><b>Pistol</b><span>for every unit at match start</span></div>
+      <div><b>1.6×</b><span>bigger map tokens, 50% more of them</span></div>
+    </div>
+    <p class="note">Also: a code-health pass, and the regression tests moved into <code>tests/</code>, with new tests for the map, the grappling hook and BULLET TIME.</p>
+  </div>
+</section>
+
+<section class="band" id="issues">
+  <div class="wrap">
+    <h2>Known issues</h2>
+    <p class="lead">These tests still fail. All of them were failing before the map overhaul too.</p>
+    <ul class="issues">
+      <li><b>Older tests:</b> uifb, boonrow, hitstop, ricochet, match_blast and rocket_kill.</li>
+      <li><b>match_test:</b> "shots counted" and "hit on an enemy counted as damage".</li>
+      <li><b>Arena:</b> the pistol damage-range checks, which still expect the old values.</li>
+      <li><b>Stale expectations:</b> two trampoline bounce-height checks, and two see-through glow size checks after the glow was shrunk.</li>
+      <li class="ok"><b>Not tested online:</b> BULLET TIME only slows the game on that player's machine, and the grappling hook isn't synced over the network yet.</li>
+      <li class="ok"><b>Ledges:</b> low ground cover now counts as a ledge for the hook, a side effect of letting thin platforms count.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>

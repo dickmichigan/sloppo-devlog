@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sloppo changes, Dec 14</title>
+<meta name="claude:search" content="A visual changelog for a small 3D turn-based arena game: a water arena with a day and night sky, an umbrella hat that glides, iron boots that stomp, mystery boxes, lettered units with faces and beady eyes, turn order and pause, tactical vision and a performance pass. Animated GIFs and screenshots from the game sit beside short notes on each change. A dev log or patch notes page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f2230;--band:#14303f;--deep:#0a1822;--ink:#eef4f6;--soft:#b5c8d0;--gold:#f2b63d;--sea:#5fd0e6;--line:#26485a;--red:#ff7a6b}
+:root[data-theme=light]{color-scheme:light;--bg:#eef5f6;--band:#e0ecee;--deep:#0f2532;--ink:#12212a;--soft:#43575f;--gold:#9c6a08;--sea:#16798b;--line:#c7d8dc;--red:#b8362a}
+@media(prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--bg:#eef5f6;--band:#e0ecee;--deep:#0f2532;--ink:#12212a;--soft:#43575f;--gold:#9c6a08;--sea:#16798b;--line:#c7d8dc;--red:#b8362a}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.2vw,54px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+h3{font-size:22px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+img{max-width:100%;height:auto;display:block;border-radius:10px}
+code{font:600 14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--band)}
+.hero{background:var(--deep);color:#eef4f6}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{color:#c6d7de;font-size:18px}
+.hero .gif img{border:3px solid #5fd0e6;box-shadow:0 0 40px rgba(95,208,230,.25)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:16px 0 4px}
+.stat b{display:block;font:800 34px/1 "Baloo 2",Nunito,sans-serif;color:#f2b63d}
+.stat span{font-size:14px;color:#9db3bc}
+.commits{display:grid;gap:8px;margin-top:18px}
+.commit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:baseline}
+.commit code{color:#f2b63d}
+.commit span{color:#eef4f6;font-size:15px}
+.commit small{grid-column:2;color:#9db3bc;font-size:13.5px}
+details.more{margin-top:10px;color:#c6d7de}
+details.more summary{cursor:pointer;font-weight:700;color:#f2b63d;min-height:44px;display:flex;align-items:center}
+nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);background:var(--deep);border-top:1px solid #1e3a4a;position:sticky;top:0;z-index:5;overflow-x:auto}
+nav.scroll a{flex:none;color:#eef4f6;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:999px;background:#1a3646;min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:#5fd0e6;color:#0a1822;outline:none}
+@media(max-width:900px){nav.scroll{position:static}}
+.lead{font-size:18px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start;margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+figure{margin:0}
+figcaption{font-size:14.5px;color:var(--soft);margin-top:8px;line-height:1.45}
+.rules{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.rules li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe6a6,#f2b63d 55%,#a8730c);margin-top:4px;box-shadow:0 0 0 2px rgba(242,182,61,.25)}
+.coin.s{background:radial-gradient(circle at 35% 35%,#d8f7ff,#5fd0e6 55%,#16798b);box-shadow:0 0 0 2px rgba(95,208,230,.3)}
+.figs{display:flex;flex-wrap:wrap;gap:10px 30px;margin:14px 0 6px}
+.figs div b{display:block;font:800 30px/1 "Baloo 2",Nunito,sans-serif;color:var(--gold)}
+.figs div span{font-size:14px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+.bars{display:grid;gap:14px;margin-top:18px;max-width:760px}
+.bar{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:4px 14px;align-items:center}
+.bar>span{font-weight:700;font-size:15px}
+.track{display:grid;gap:4px}
+.track i{display:block;height:14px;border-radius:7px;background:var(--line)}
+.track i.now{background:var(--sea)}
+.track small{font-size:13.5px;color:var(--soft)}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr)}}
+.issues{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.issues li{border-left:4px solid var(--red);padding:4px 0 4px 14px}
+.issues li.ok{border-color:var(--soft)}
+@media(max-width:760px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="devlog-bar" style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px max(5vw,16px);background:#07131b;font:700 15px Nunito,system-ui,sans-serif"><b style="color:#f2b63d;margin-right:auto">Sloppo devlog</b><a style="color:#eef4f6;text-decoration:none;padding:8px 12px;border-radius:999px;background:#18303d;min-height:40px;display:inline-flex;align-items:center" href="../">All updates</a><a style="color:#eef4f6;text-decoration:none;padding:8px 12px;border-radius:999px;background:#18303d;min-height:40px;display:inline-flex;align-items:center" href="../2026-12-13/">← Dec 13</a><span></span></div>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Sloppo, December 14: water, faces and real matches</h1>
+      <p>Twenty-one commits since the last page. The arena now sits in water under a day-to-night sky. Two new items arrived, the Umbrella Hat and Iron Boots, plus the Mystery Box. Matches got lettered units with faces and beady eyes, a fixed turn order, pause and tactical vision. A performance pass removed the big stall on water deaths.</p>
+      <div class="stats">
+        <div class="stat"><b>21</b><span>commits</span></div>
+        <div class="stat"><b>462</b><span>files changed</span></div>
+        <div class="stat"><b>+21,813</b><span>lines added (−2,702)</span></div>
+      </div>
+      <details class="more">
+        <summary>All 21 commits</summary>
+        <div class="commits" id="commits"></div>
+      </details>
+    </div>
+    <figure class="gif">
+      <img src="img/flyover.gif" alt="A match starts: the camera circles high over the square arena flooded with blue water, lettered tags over every unit, then zooms down into the first unit's view" width="640" height="360">
+      <figcaption style="color:#9db3bc">Match start over the water arena: every unit tagged with its letter, then the zoom into RED's turn.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#water">Water and sky</a>
+  <a href="#umbrella">Umbrella Hat</a>
+  <a href="#boots">Iron Boots</a>
+  <a href="#mystery">Mystery Box</a>
+  <a href="#matches">Matches</a>
+  <a href="#faces">Faces</a>
+  <a href="#hud">HUD</a>
+  <a href="#coins">Coins</a>
+  <a href="#tactical">Tactical vision</a>
+  <a href="#tuning">Tuning</a>
+  <a href="#perf">Performance</a>
+  <a href="#issues">Known issues</a>
+</nav>
+
+<section class="band" id="water">
+  <div class="wrap">
+    <h2>Water arena and a day-to-night sky</h2>
+    <p class="lead">The floor is now a 30 m deep block of water. Touching it kills. The arena became a 408 × 408 m square.</p>
+    <div class="two">
+      <figure>
+        <img src="img/water.gif" alt="A blue unit drops into the water with a splash; the death camera follows it underwater and the word DROWNED floats past" width="560" height="315" loading="lazy">
+        <figcaption>A unit falls in: splash, the death camera and "DROWNED".</figcaption>
+      </figure>
+      <div>
+        <ul class="rules">
+          <li><i class="coin s"></i><span><b>Water:</b> translucent, de-tiled waves from a modified CC0 water shader. Splashes, floating bodies that bob, bubbles from drowned bodies, and an underwater camera with distortion, fog and light from above.</span></li>
+          <li><i class="coin s"></i><span><b>Drowning:</b> its own kill line, DROWNED, with no blood or hurt sounds.</span></li>
+          <li><i class="coin s"></i><span><b>Floor Mode:</b> a main-menu toggle that lays a safe white floor over the water for testing. It's saved, and online it's the host's choice.</span></li>
+          <li><i class="coin s"></i><span><b>Layout:</b> the arena is square now, with 26 ground trampolines 1.5× wider and spread evenly. Shapes are recoloured from named palettes, Tropical by default.</span></li>
+          <li><i class="coin s"></i><span><b>Gone:</b> Lava Mode, and the three extra water maps (Moat, Honeycomb and Crevice) with their map picker.</span></li>
+        </ul>
+      </div>
+    </div>
+    <h3>The sky cycle</h3>
+    <figure>
+      <img src="img/sky.jpg" alt="The same arena view three times: a blue day sky, an orange sunset with warm light on the water, and a dark cloudy night" width="1920" height="360" loading="lazy">
+      <figcaption>Day, evening and night. Each death moves the time of day on a step; the sun, fog and ambient light follow.</figcaption>
+    </figure>
+    <p class="note" style="margin-top:12px">In a match, the shifts from kills are held during the turn and play out over the change of turns, from the zoom out to the start of the next turn.</p>
+  </div>
+</section>
+
+<section class="band alt" id="umbrella">
+  <div class="wrap">
+    <h2>The Umbrella Hat</h2>
+    <p class="lead">A DEFENSE item: a canopy on a pole on your head that works as a portable trampoline. Switch it on and it springs open, and you glide.</p>
+    <div class="two">
+      <figure>
+        <img src="img/umbrella.gif" alt="A red unit drifts slowly down over the water under an open rainbow umbrella" width="560" height="315" loading="lazy">
+        <figcaption>Gliding down over the water with the hat open.</figcaption>
+      </figure>
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Glide:</b> half gravity, a gentle top fall speed, and 30% of your movement drifts like skates.</span></li>
+          <li><i class="coin"></i><span><b>Trampolines everywhere:</b> every trampoline, the hat included, is a bounce surface. Shots glance off at mirrored angles, rockets bounce instead of exploding, blasts are blocked, grappling hooks snap to the centre and bounce you off, and jetpack flights are redirected.</span></li>
+          <li><i class="coin"></i><span><b>Folding:</b> it folds shut on every flip, while a jetpack charges or flies, and during a grapple zip. Jetpack and grapple rams spring it open with a boing and double knockback.</span></li>
+          <li><i class="coin"></i><span><b>With Iron Boots:</b> the glide holds for a few seconds before the boots' weight wins and the canopy inverts. It resets on a flip or a landing.</span></li>
+          <li><i class="coin"></i><span><b>On the map:</b> Umbrella Hats replace the Bullet Time pickups; Bullet Time is out for now.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="boots">
+  <div class="wrap">
+    <h2>Iron Boots</h2>
+    <p class="lead">A BOON. You barely move when pushed, fall fast, and land on people.</p>
+    <div class="two">
+      <figure>
+        <img src="img/boots.gif" alt="A red unit in iron boots drops from above onto a blue unit, squashing it flat with sparks and a damage number of 65, then backflips off and stomps again" width="560" height="315" loading="lazy">
+        <figcaption>A stomp: the victim squashes flat, then a backflip and a second stomp.</figcaption>
+      </figure>
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Heavy:</b> knockback and pushes at 1%, and about twice the gravity, +30% per extra pair.</span></li>
+          <li><i class="coin"></i><span><b>Falling:</b> meteor fire as you near a dangerous speed, and a heavy clang with sparks on every landing.</span></li>
+          <li><i class="coin"></i><span><b>Stomps:</b> damage rises with fall speed on a late curve, up to 80, plus a slam bonus. The victim squashes, you backflip off, and stomps can repeat every 0.2 s. There's blood and a crunch.</span></li>
+          <li><i class="coin"></i><span><b>Bounces:</b> 1.25× off pads tilted under 60°, more per pair. With Roller Skates, the boots go on wheels.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="mystery">
+  <div class="wrap">
+    <h2>Mystery Box and pickups</h2>
+    <div class="two">
+      <figure>
+        <img src="img/mystery_box.jpg" alt="A glowing white wireframe cube floating over the water with a pale rainbow question mark inside" width="960" height="540" loading="lazy">
+        <figcaption>A Mystery Box out on the water.</figcaption>
+      </figure>
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Mystery Box:</b> a new WILDCARD type that gives a random item from the level's pickup pool, synced online. 12 are on the map, plus one in the Museum.</span></li>
+          <li><i class="coin"></i><span><b>Turn-based recharge:</b> in a match, a taken pickup comes back after a set number of turns, with a seconds timer outside matches. While it waits, it shows at 20% with a turn-timer icon, visible to 50 m.</span></li>
+          <li><i class="coin"></i><span><b>Randomize Items:</b> a main-menu toggle that turns every map pickup into a random item, picked by an editable seed with a New seed button.</span></li>
+          <li><i class="coin"></i><span><b>DEFENSE pickups</b> now sit in a blue cube.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="matches">
+  <div class="wrap">
+    <h2>Matches: names, turn order and pause</h2>
+    <p class="lead">Every unit has a letter, A to F for one team and G to L for the other, and takes its turns in a fixed order.</p>
+    <div class="figs">
+      <div><b>A–L</b><span>unit names, in turn order</span></div>
+      <div><b>45 s</b><span>turn timer (was 40)</span></div>
+      <div><b>P</b><span>pause</span></div>
+    </div>
+    <div class="two">
+      <figure>
+        <img src="img/turn_view.jpg" alt="Third-person view of red unit A on a pink platform, with the roster of lettered circles at the top left and a 59 second timer reading RED · A" width="960" height="540" loading="lazy">
+        <figcaption>A turn: the roster at the top left, the timer, and "RED · A".</figcaption>
+      </figure>
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Turn order:</b> each team's units are shuffled once at the start. Teams alternate, and each team cycles through its own order, skipping destroyed units.</span></li>
+          <li><i class="coin"></i><span><b>Roster:</b> a team-coloured circle per unit with its name in bold white, widening into a pill for longer names. A bobbing arrow marks whose turn it is, and a faint one marks who's up next.</span></li>
+          <li><i class="coin"></i><span><b>Names everywhere:</b> on the overview tags, in the turn text, and beside each floating HUD.</span></li>
+          <li><i class="coin"></i><span><b>Pause:</b> P freezes everything, the turn timer included. Looking around and tactical vision still work. It isn't available online.</span></li>
+        </ul>
+        <figure style="margin-top:16px">
+          <img src="img/roster.jpg" alt="Close-up of the roster: RED with circles A to F and an arrow over A; BLUE with circles G to L and a faint arrow over G" width="840" height="300" loading="lazy">
+          <figcaption>The roster: A is playing, G is up next.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="grid">
+      <figure><img src="img/overview.jpg" alt="The match overview from high above, with lettered tags in team colours over every unit" loading="lazy"><figcaption>The overview, with each unit's letter over it.</figcaption></figure>
+      <figure><img src="img/paused.jpg" alt="The game paused, with PAUSED and P to resume over the frozen scene" loading="lazy"><figcaption>Paused.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="faces">
+  <div class="wrap">
+    <h2>Faces: letters and beady eyes</h2>
+    <p class="lead">The nose is now the unit's name as a 3D letter, and every unit has a pair of beady eyes that blink and glance about.</p>
+    <div class="two">
+      <figure>
+        <img src="img/eyes.gif" alt="Close-up of blue unit G and red unit A: their small dark eyes glance left, then right, and blink" width="464" height="416" loading="lazy">
+        <figcaption>Glancing and blinking. Each pair is tinted toward its team colour.</figcaption>
+      </figure>
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Face letter:</b> extruded in plain Arial, sitting like a mouth under the eyes. Longer names stack downward.</span></li>
+          <li><i class="coin"></i><span><b>Eyes:</b> near-black beads tinted toward the team colour, from a saved material, <code>beady_eye.tres</code>. They blink in quick hard steps and glance a few pixels now and then.</span></li>
+          <li><i class="coin"></i><span><b>Sway:</b> only on the unit you're playing, the eyes trail its movement on a soft spring, driven by its smoothed velocity so it never judders. Everyone else's hold still.</span></li>
+          <li><i class="coin"></i><span><b>Far away:</b> past 20 m each eye becomes a flat circle.</span></li>
+          <li><i class="coin"></i><span><b>See-through letter:</b> on the unit in play and on bodies in a killcam, a faint flat copy of the letter shows through the body, from behind only.</span></li>
+        </ul>
+        <figure style="margin-top:16px">
+          <img src="img/faces.jpg" alt="A dead blue unit G with black X eyes beside a living red unit A with small dark eyes" width="580" height="520" loading="lazy">
+          <figcaption>Dead and alive. The X eyes and the live eyes share one layout, so adjusting one moves both.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="hud">
+  <div class="wrap">
+    <h2>Floating HUDs that stack</h2>
+    <div class="two">
+      <figure>
+        <img src="img/stack.gif" alt="Three units slide into a line in front of the camera; their floating HUDs shrink and fade as they overlap, the nearest staying in front" width="560" height="364" loading="lazy">
+        <figcaption>Three units sliding into line: the further HUDs shrink and fade behind the nearest.</figcaption>
+      </figure>
+      <div>
+        <p>When floating HUDs crowd each other on screen, the nearer ones push the further ones back, in proportion to how close they are.</p>
+        <ul class="rules">
+          <li><i class="coin s"></i><span><b>Per place back:</b> 20% smaller and 50% more transparent, drawn behind the ones in front.</span></li>
+          <li><i class="coin s"></i><span><b>Smooth:</b> the push-back starts before they touch and grows evenly as they slide together.</span></li>
+          <li><i class="coin s"></i><span><b>Names:</b> each HUD shows its unit's name on the left, as tall as the HUD.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="coins">
+  <div class="wrap">
+    <h2>Coins, quick binds and the HUD</h2>
+    <div class="two">
+      <figure>
+        <img src="img/coins.gif" alt="The item bar: a gold coin slams down into the pistol slot with a smear and glow, then at the end of the turn it rises back out to the tray" width="560" height="300" loading="lazy">
+        <figcaption>A coin slams into the pistol, then rises back out at the end of the turn.</figcaption>
+      </figure>
+      <div>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Instant slams:</b> coins land at once with a tall motion smear, and the card dips.</span></li>
+          <li><i class="coin"></i><span><b>End of turn:</b> coins still sitting in items rise back out to the tray, and the items go idle. DEFENSE items keep their coin and stay on.</span></li>
+          <li><i class="coin"></i><span><b>Quick binds:</b> TECH and DEFENSE binds pick the right item (selected, active, or leftmost), and holding a bind takes over a token.</span></li>
+          <li><i class="coin"></i><span><b>Health bar:</b> one segment per 25 HP, with thin tick marks.</span></li>
+          <li><i class="coin"></i><span><b>Blob shadows:</b> twice as big and darker, visible from 30 m.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tactical">
+  <div class="wrap">
+    <h2>Tactical vision</h2>
+    <p class="lead">Hold Ctrl and the world fades to dark grey. Only your UI, the units and their gear, and the see-through glow on hidden enemies stay in colour.</p>
+    <div class="grid">
+      <figure><img src="img/turn_view.jpg" alt="Normal view of red unit A on a pink platform" loading="lazy"><figcaption>Normal.</figcaption></figure>
+      <figure><img src="img/tactical.jpg" alt="The same view in tactical vision: the world is dark grey, the red unit and the glowing enemy markers stay in colour" loading="lazy"><figcaption>Holding Ctrl: hidden enemies glow through the walls.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="tuning">
+  <div class="wrap">
+    <h2>Movement, weapons and killcams</h2>
+    <div class="two">
+      <div>
+        <h3 style="margin-top:0">Movement</h3>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Air control:</b> holding a direction now brakes fast blast and jetpack shoves against it and bends them across it.</span></li>
+          <li><i class="coin"></i><span><b>Jetpack:</b> zips at 35.6 m/s over 72 m. Rams deal a flat 60 damage, and their blast spares both units.</span></li>
+          <li><i class="coin"></i><span><b>Grappling hook:</b> 2 charges, 45 m range, 40% less ram knockback. It targets whichever is nearer, a unit or a ledge, without flicker.</span></li>
+          <li><i class="coin"></i><span><b>Hitstop removed:</b> no more hit freeze.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Weapons</h3>
+        <ul class="rules">
+          <li><i class="coin"></i><span><b>Pistol:</b> push on targets −25%, kick on you +20%.</span></li>
+          <li><i class="coin"></i><span><b>SMG:</b> damage −30%.</span></li>
+          <li><i class="coin"></i><span><b>Shotgun:</b> tighter spread, 7 damage per pellet (was 10).</span></li>
+          <li><i class="coin"></i><span><b>Bazooka:</b> 1 rocket; shorter rocket jumps and less push on others.</span></li>
+          <li><i class="coin"></i><span><b>Ricochield:</b> reflections find the shooter again.</span></li>
+        </ul>
+      </div>
+    </div>
+    <h3>Killcams</h3>
+    <ul class="rules">
+      <li><i class="coin"></i><span>The active unit's controls pause until the view is back on it. Caught mid-air, it eases to a stop, waits, then picks its speed back up, and the killcam runs 2 s shorter.</span></li>
+      <li><i class="coin"></i><span>A second death within 15 m frames both bodies; further away, it cuts to the new one.</span></li>
+      <li><i class="coin"></i><span>Unit names in the kill caption use a plain sans serif; the "how it died" line keeps its playful font.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="perf">
+  <div class="wrap">
+    <h2>Performance pass</h2>
+    <p class="lead">The stutter on water deaths is gone. Shaders now compile in the background on the main menu, and baseline frame cost nearly halved.</p>
+    <div class="bars" id="bars"></div>
+    <ul class="rules" style="margin-top:22px">
+      <li><i class="coin s"></i><span><b>Shader warm-up:</b> about 2.5 s in the background on the main menu, with a "Compiling shaders" bar if you start before it's done.</span></li>
+      <li><i class="coin s"></i><span><b>Kill letters:</b> built once and reused. The first death used to spend about 85 ms building them.</span></li>
+      <li><i class="coin s"></i><span><b>Fewer pieces:</b> trampolines draw as 4 pieces instead of 25, and pickup items are merged into one shared mesh.</span></li>
+      <li><i class="coin s"></i><span><b>Small things:</b> coin sparkles cast no shadows, pickup glow lights fade past 50 m, and online packets are compressed.</span></li>
+      <li><i class="coin s"></i><span><b>Graphics settings:</b> SSAO quality and half size are now flags in <code>GraphicsSettings</code>, ready for a settings menu.</span></li>
+    </ul>
+    <p class="note" style="margin-top:14px">Occlusion culling was tested and left out: the arena is too open for it to pay off. Measured on an RTX 4060 laptop.</p>
+  </div>
+</section>
+
+<section class="band alt" id="issues">
+  <div class="wrap">
+    <h2>Known issues</h2>
+    <p class="lead">These tests still fail. All of them were already failing before these changes.</p>
+    <ul class="issues">
+      <li><b>Likely stale expectations:</b> pickup_recharge (turn counts), trampoline bounce heights, impact fall damage, arena pistol damage ranges, map wall height and xray_glow sizes.</li>
+      <li><b>Other older failures:</b> uifb (BOON rejection), flavor (SNIPED body), hover (judder threshold), jump_hold (double jump height), match_test ("behind a wall" tint), the tactical_vision fade timing check, and rocket_kill, which prints nothing.</li>
+      <li class="ok"><b>Not tested online:</b> unit names, the turn order and the faces are built for local matches. Pause is off online by design.</li>
+      <li class="ok"><b>By design:</b> the see-through face letter reads mirrored from behind.</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+{
+const commits=[
+["7d56cda","README with a description, controls and media","Dec 13, 17:08"],
+["6d76540","Migrate to Godot 4.8; fix editor errors","Dec 13, 17:20"],
+["e3cee95","Umbrella hat, universal trampoline bounce surfaces, Lava Mode, TECH bind changes","Dec 13, 20:34"],
+["1eb53df","Water Mode replaces Lava Mode; day/night sky cycle; level palettes; match spawn rules","Dec 13, 23:14"],
+["8758840","Umbrella open/glide/drift; grapple, bazooka and shotgun rebalance","Dec 13, 23:55"],
+["78d1b5d","Iron Boots, Mystery Box, umbrella fold/burst behaviour","Dec 14, 00:53"],
+["aa6fae5","Three new water maps with a map picker","Dec 14, 01:43"],
+["85a2853","Drop the extra maps; square Arena; water always on with Floor Mode","Dec 14, 08:34"],
+["0d6179e","Air control over fast flight","Dec 14, 09:05"],
+["9e87931","Turn-based pickup recharge, gear tuning; hitstop removed","Dec 14, 11:14"],
+["0dec93d","Killcam fixes in matches; Randomize Items; item timers to 50 m","Dec 14, 12:22"],
+["4691304","Quick binds, health bar, grapple targeting, slam FX","Dec 14, 14:29"],
+["9df5566","Instant coin slams; boots and umbrella glide takeover","Dec 14, 14:49"],
+["6d0503d","Bigger blob shadows; stomp cap 80","Dec 14, 15:05"],
+["3eb8c3f","Tactical vision","Dec 14, 15:16"],
+["46b70e5","Performance pass","Dec 14, 16:26"],
+["2750f54","Match names, turn order, roster, pause, queued sky, HUD stacking","Dec 14, 17:50"],
+["1f430f2","Bigger face letters, wider dead eyes, roster spacing","Dec 14, 17:57"],
+["3022056","Live beady eyes","Dec 14, 18:19"],
+["23a6ecf","eyes_test UID file","Dec 14, 18:26"],
+["2ee4c81","Eye material, team-tinted eyes, see-through letter from behind","Dec 14, 18:44"]];
+document.getElementById('commits').innerHTML=commits.map(c=>`<div class="commit"><code>${c[0]}</code><span>${c[1]}</span><small>${c[2]}</small></div>`).join('');
+const bars=[
+["Water death stall",176,19,"ms, worst frame"],
+["CPU per frame",2.98,1.70,"ms"],
+["Draw calls",2921,1531,""],
+["Pickups, CPU",1.33,0.45,"ms"],
+["Mesh pieces in the level",2116,973,""]];
+document.getElementById('bars').innerHTML=bars.map(b=>`<div class="bar"><span>${b[0]}</span><div class="track"><i style="width:100%"></i><i class="now" style="width:${(b[2]/b[1]*100).toFixed(1)}%"></i><small>${b[1].toLocaleString()} → ${b[2].toLocaleString()} ${b[3]}</small></div></div>`).join('');
+}
+</script>
+</body>
+</html>
