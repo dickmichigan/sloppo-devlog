@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sloppo (Working Title) Devlog</title>
-<meta name="description" content="Sloppo (Working Title) Devlog: update notes for a turn-based, tactical movement shooter, with GIFs and screenshots from the game.">
+<meta name="description" content="Sloppo (Working Title) Devlog: update notes for a turn-based, tactical movement shooter, with clips and screenshots from the game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -48,7 +48,7 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px;background:va
     <h1>Sloppo (Working Title) Devlog</h1>
     <p>Sloppo is a turn-based, tactical movement shooter I've been cooking in my notes app for the better part of a year before I decided to take the plunge and try this claude robot thing. I wanted to see if I could blend turn based tactics with smooth, expressive movement shooter gameplay, and see how many fun gadgets I could throw in there and keep the mechanics emergent and tightly integrated without being overwhelmingly complex for the player.</p>
     <p>Follow me on my journey to see if this robot can really fulfill every little autistic whim I have for the project, and hopefully make the perfect casual multiplayer game for me and my gay friends!</p>
-    <a class="latest" href="2026-12-14/">Read the latest update</a>
+    <a class="latest" href="2026-12-16/">Read the latest update</a>
   </div>
 </header>
 <nav aria-label="Update days" id="days"></nav>
@@ -57,6 +57,7 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px;background:va
 <script>
 {
 const posts=[
+{d:"2026-12-16",label:"Dec 16",title:"Giant cards, loaded dice and four teams",commits:20,media:15,kind:"clips and screenshots",summary:"Four new weapons: a playing card that cuts people in half, a sniper you charge by spinning, a pistol that rolls a die, and a bowling ball with a fuse. Matches got an options screen, up to four teams and full team play online. The map can reshuffle itself, and the grappling hook holds on."},
 {d:"2026-12-14",label:"Dec 14",title:"Water, faces and real matches",commits:21,media:15,summary:"The arena now sits in water under a day-to-night sky. Two new items arrived, the Umbrella Hat and Iron Boots, plus the Mystery Box. Matches got lettered units with faces and beady eyes, a fixed turn order, pause and tactical vision. A performance pass removed the big stall on water deaths."},
 {d:"2026-12-13",label:"Dec 13",title:"A new map, a grappling hook and bullet time",commits:10,media:14,summary:"The arena was rebuilt as a big box of spires and floating islands with a museum of every item on top. Two new TECH items arrived: a grappling hook that zips, rams and vaults ledges, and BULLET TIME. Before that came the Propain jetpack, roller skates, kill letters and a lot of movement tuning."},
 {d:"2026-12-12",label:"Dec 12",title:"Weapons that aim at the floor, wall hits and squash and stretch",commits:1,media:13,summary:"Weapons now stay held at the shoulder and point their barrel at the crosshair, even at the floor by your feet. Walls hurt when you're thrown into them, the body squashes and stretches, and the hopper got a round of polish."},
@@ -68,7 +69,7 @@ document.getElementById('posts').innerHTML=posts.map(p=>`
   <div>
     <div class="date">${p.label}, 2026</div>
     <h2><a href="${p.d}/" style="text-decoration:none">${p.title}</a></h2>
-    <div class="meta">${p.commits} commit${p.commits==1?'':'s'} · ${p.media} GIFs and screenshots</div>
+    <div class="meta">${p.commits} commit${p.commits==1?'':'s'} · ${p.media} ${p.kind||"GIFs and screenshots"}</div>
     <p style="margin-top:10px">${p.summary}</p>
     <a class="read" href="${p.d}/">Read the update</a>
   </div>

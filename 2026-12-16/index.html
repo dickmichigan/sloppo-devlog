@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sloppo changes, Dec 16</title>
+<meta name="description" content="Four new weapons, four-team online matches, a map that reshuffles and a grappling hook you can hang from. Update notes for Sloppo with short 60 fps clips.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f2230;--band:#14303f;--deep:#0a1822;--ink:#eef4f6;--soft:#b5c8d0;--gold:#f2b63d;--sea:#5fd0e6;--line:#26485a;--red:#ff7a6b}
+:root[data-theme=light]{color-scheme:light;--bg:#eef5f6;--band:#e0ecee;--deep:#0f2532;--ink:#12212a;--soft:#43575f;--gold:#9c6a08;--sea:#16798b;--line:#c7d8dc;--red:#b8362a}
+@media(prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--bg:#eef5f6;--band:#e0ecee;--deep:#0f2532;--ink:#12212a;--soft:#43575f;--gold:#9c6a08;--sea:#16798b;--line:#c7d8dc;--red:#b8362a}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.2vw,54px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+h3{font-size:22px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+img,video{max-width:100%;height:auto;display:block;border-radius:10px}
+code{font:600 14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--band)}
+.hero{background:var(--deep);color:#eef4f6}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{color:#c6d7de;font-size:18px}
+.hero .gif video{border:3px solid #5fd0e6;box-shadow:0 0 40px rgba(95,208,230,.25)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:16px 0 4px}
+.stat b{display:block;font:800 34px/1 "Baloo 2",Nunito,sans-serif;color:#f2b63d}
+.stat span{font-size:14px;color:#9db3bc}
+.commits{display:grid;gap:8px;margin-top:18px}
+.commit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:baseline}
+.commit code{color:#f2b63d}
+.commit span{color:#eef4f6;font-size:15px}
+.commit small{grid-column:2;color:#9db3bc;font-size:13.5px}
+details.more{margin-top:10px;color:#c6d7de}
+details.more summary{cursor:pointer;font-weight:700;color:#f2b63d;min-height:44px;display:flex;align-items:center}
+nav.scroll{scrollbar-width:none;display:flex;gap:8px;padding:12px max(5vw,16px);background:var(--deep);border-top:1px solid #1e3a4a;position:sticky;top:0;z-index:5;overflow-x:auto}
+nav.scroll a{flex:none;color:#eef4f6;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:999px;background:#1a3646;min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:#5fd0e6;color:#0a1822;outline:none}
+@media(max-width:900px){nav.scroll{position:static}}
+.lead{font-size:18px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start;margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+figure{margin:0}
+figcaption{font-size:14.5px;color:var(--soft);margin-top:8px;line-height:1.45}
+.rules{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.rules li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe6a6,#f2b63d 55%,#a8730c);margin-top:4px;box-shadow:0 0 0 2px rgba(242,182,61,.25)}
+.coin.s{background:radial-gradient(circle at 35% 35%,#d8f7ff,#5fd0e6 55%,#16798b);box-shadow:0 0 0 2px rgba(95,208,230,.3)}
+.figs{display:flex;flex-wrap:wrap;gap:10px 30px;margin:14px 0 6px}
+.figs div b{display:block;font:800 30px/1 "Baloo 2",Nunito,sans-serif;color:var(--gold)}
+.figs div span{font-size:14px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+.bars{display:grid;gap:14px;margin-top:18px;max-width:760px}
+.bar{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:4px 14px;align-items:center}
+.bar>span{font-weight:700;font-size:15px}
+.track{display:grid;gap:4px}
+.track i{display:block;height:14px;border-radius:7px;background:var(--line)}
+.track i.now{background:var(--sea)}
+.track small{font-size:13.5px;color:var(--soft)}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr)}}
+.issues{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.issues li{border-left:4px solid var(--red);padding:4px 0 4px 14px}
+.issues li.ok{border-color:var(--soft)}
+@media(max-width:760px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+video{width:100%;background:#0a1822}
+.grid video{border-radius:10px}
+.wide{max-width:960px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="devlog-bar" style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px max(5vw,16px);background:#07131b;font:700 15px Nunito,system-ui,sans-serif"><b style="color:#f2b63d;margin-right:auto">Sloppo (Working Title) Devlog</b><a style="color:#eef4f6;text-decoration:none;padding:8px 12px;border-radius:999px;background:#18303d;min-height:40px;display:inline-flex;align-items:center" href="../">All updates</a><a style="color:#eef4f6;text-decoration:none;padding:8px 12px;border-radius:999px;background:#18303d;min-height:40px;display:inline-flex;align-items:center" href="../2026-12-14/">← Dec 14</a><span></span></div>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Sloppo, December 16: giant cards, loaded dice and four teams</h1>
+      <p>Four new weapons: a playing card that cuts people in half, a sniper you charge by spinning, a pistol that rolls a die, and a bowling ball with a fuse. Matches got an options screen, up to four teams, and full team play online. The map can now reshuffle itself, and the grappling hook holds on.</p>
+      <div class="stats">
+        <div class="stat"><b>20</b><span>commits</span></div>
+        <div class="stat"><b>501</b><span>files changed</span></div>
+        <div class="stat"><b>+20,448</b><span>lines added (−1,642)</span></div>
+      </div>
+      <details class="more">
+        <summary>All 20 commits</summary>
+        <div class="commits"><div class="commit"><code>ef1b1b2</code><span>Ignore devlog/ (the devlog site is its own repo on GitHub Pages)</span><small>Dec 14, 19:05</small></div><div class="commit"><code>7874d34</code><span>Grapple ram knockback on enemies x3 (0.6 -> 1.8)</span><small>Dec 14, 19:48</small></div><div class="commit"><code>b9df92a</code><span>Six more grappling hooks, 60 s turns, roster arrow tweak</span><small>Dec 14, 21:26</small></div><div class="commit"><code>52b1ed7</code><span>Scramble Map: seeded quadrant shuffle and turn; ram knockback 1.0; 45 s turns</span><small>Dec 14, 21:50</small></div><div class="commit"><code>fc0c2b4</code><span>Item distribution by rarity; randomize within type by map seed; Shelved flag</span><small>Dec 15, 08:46</small></div><div class="commit"><code>873a586</code><span>Match Options lobby, online team matches, up to 4 teams, Settings menu, Fat Mode</span><small>Dec 15, 10:15</small></div><div class="commit"><code>a2bb54f</code><span>Fat Mode: 20% slower, walls need Roller Skates; skates slide 60% faster along walls</span><small>Dec 15, 10:47</small></div><div class="commit"><code>87ff918</code><span>Grappling hook: hook stick to walls and ceilings; charge spent on letting go</span><small>Dec 15, 11:23</small></div><div class="commit"><code>e66af41</code><span>Bowling Bomb with follow camera, Glock20 dice pistol, killcam pauses units on the ground</span><small>Dec 15, 13:50</small></div><div class="commit"><code>94e0a2b</code><span>D20 reticle: smaller, closer, faster; glowing number, gold splash on a 20, shudder on a 1</span><small>Dec 15, 14:03</small></div><div class="commit"><code>34cc74a</code><span>Reticle types: PRIMARY, SECONDARY, TERTIARY, BLANK; Shotgun parentheses reticle</span><small>Dec 15, 14:51</small></div><div class="commit"><code>4683dfe</code><span>Slaying Card; online play with the active player as the single authority</span><small>Dec 15, 18:04</small></div><div class="commit"><code>b622005</code><span>Dev mode spawn menu (~), and map layouts that can be saved apart from the map</span><small>Dec 15, 18:35</small></div><div class="commit"><code>dc5e30d</code><span>NoScoper: a sniper charged by spinning, a full 360 is a 200 damage crit</span><small>Dec 15, 19:59</small></div><div class="commit"><code>b3ff22c</code><span>Slaying Card overhaul: thrown from the hand in an arc, bends, new reticle; green grid in floor mode</span><small>Dec 15, 21:29</small></div><div class="commit"><code>5c48c4d</code><span>Katana and gore sounds for the Slaying Card; Glock20 odds, fire rate and nat 20 sounds</span><small>Dec 16, 00:50</small></div><div class="commit"><code>96299dc</code><span>Slaying Card: transformation deck, spin blur, blood ribbon, scooped cuts; dev mode options; museum on the ground</span><small>Dec 16, 02:47</small></div><div class="commit"><code>383be30</code><span>Slaying Card arcs away from its lean, banking into the curve back</span><small>Dec 16, 02:50</small></div><div class="commit"><code>9485219</code><span>Slaying Card held further right, clear of the body; its reticle 20% wider</span><small>Dec 16, 02:53</small></div><div class="commit"><code>56ab859</code><span>Slaying Card reticle: narrower, closer to the card, shoots out and fades on the throw</span><small>Dec 16, 02:58</small></div></div>
+      </details>
+    </div>
+    <figure class="gif">
+      <video src="video/card_group.mp4" poster="img/card_group.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="A giant illustrated playing card flies through six orange units, cutting each in half, and sticks in a wall behind them with a red ribbon trailing it"></video>
+      <figcaption style="color:#9db3bc">The Slaying Card, through a group of six. The clips have sound if you turn it on.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#card">Slaying Card</a>
+  <a href="#noscoper">NoScoper</a>
+  <a href="#glock">Glock20</a>
+  <a href="#bowling">Bowling Bomb</a>
+  <a href="#hook">Grappling hook</a>
+  <a href="#matches">Matches</a>
+  <a href="#map">Map</a>
+  <a href="#tools">Dev mode</a>
+  <a href="#small">Reticles</a>
+  <a href="#issues">To check</a>
+</nav>
+
+<section class="band" id="card">
+  <div class="wrap">
+    <h2>The Slaying Card</h2>
+    <p class="lead">A new weapon: a giant playing card you throw. It spins, grows to 7 m tall, cuts units in half and sticks in whatever it hits.</p>
+<div class="two"><figure>
+      <video src="video/card_throw.mp4" poster="img/card_throw.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="Third-person view: an orange unit strafes left and right with a spinning illustrated playing card floating at its side, then throws it in a curve at an orange wall"></video>
+      <figcaption>Strafing leans the held card. Let go while moving and it flies out in a curve, then comes back onto its target.</figcaption>
+    </figure><div><ul class="rules"><li><i class="coin"></i><span><b>One throw:</b> one card a pickup. It kills anything from 2 m out, whatever its health, and cuts the body in two.</span></li><li><i class="coin"></i><span><b>The curve:</b> the card leans with your movement, and a leaning throw swings out to the other side and banks back. Aim straight and it flies straight.</span></li><li><i class="coin"></i><span><b>Cuts follow the lean:</b> a level throw cuts flat; a leaning one leaves a scooped cut.</span></li><li><i class="coin"></i><span><b>It stays:</b> stuck in a wall, the card is a two-sided trampoline for the rest of the match. A leaning one throws you along its lean.</span></li></ul></div></div><div class="two"><figure>
+      <video src="video/card_hit.mp4" poster="img/card_hit.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="Close-up: the card flies in from the right and its corner slices into an orange wall; a band of light runs over it and ends in a sparkle"></video>
+      <figcaption>The hit, close up: the blur clears, the card turns a little too far and snaps back, and light runs from the cut to the far corner.</figcaption>
+    </figure><div><h3 style="margin-top:0">How it looks and sounds</h3><ul class="rules"><li><i class="coin s"></i><span><b>In flight:</b> a spin blur that clears just before impact, and a ribbon of air as wide as the card. The ribbon runs dark red once it has cut someone.</span></li><li><i class="coin s"></i><span><b>Finish:</b> linen texture, blade-thin edges, and a glint now and then while you hold it.</span></li><li><i class="coin s"></i><span><b>Sound:</b> its own throw, ready, kill and wall sounds, mixed from CC0 blade recordings. Every unit cut down is heard.</span></li></ul></div></div><h3>Fifty-two faces</h3><p>Each card you pick up is a random one from a French transformation deck made by B.P. Grimaud in the late 1800s, where the suit marks are part of the drawing. The scans are public domain, from the Cooper Hewitt museum.</p><figure><img src="img/deck.jpg" alt="Twelve cards from the deck: colourful queens and kings, and number cards whose hearts, spades, clubs and diamonds form faces and clothes in line drawings" width="1312" height="608" loading="lazy"><figcaption>Twelve of the 52.</figcaption></figure><h3>From first version to now</h3><div class="wide"><figure>
+      <video src="video/card_montage.mp4" poster="img/card_montage.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="Three versions of the card one after another, each thrown at a wall, through a group of enemies, and seen close up as it hits"></video>
+      <figcaption>Three versions, three shots each. Turn the sound on for this one: the second version is where the new sounds came in.</figcaption>
+    </figure></div>
+  </div>
+</section>
+<section class="band alt" id="noscoper">
+  <div class="wrap">
+    <h2>NoScoper</h2>
+    <p class="lead">A sniper rifle with no scope. You charge it by spinning.</p>
+<div class="two"><figure>
+      <video src="video/noscoper.mp4" poster="img/noscoper.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="The unit aims a sniper rifle, spins all the way round while a ring fills up around the crosshair and catches fire, then shoots an enemy into the distance with the words 360 NO SCOPED"></video>
+      <figcaption>A full turn, then a 200 damage crit: 360 NO SCOPED.</figcaption>
+    </figure><div><div class="figs"><div><b>1</b><span>damage standing still</span></div><div><b>90</b><span>just short of a full turn</span></div><div><b>200</b><span>after a full 360</span></div></div><ul class="rules"><li><i class="coin"></i><span><b>Charging:</b> damage grows with how far you turn one way without stopping. You have 0.4 s to fire before the charge is gone.</span></li><li><i class="coin"></i><span><b>Crits:</b> send the target flying and kick you back.</span></li><li><i class="coin"></i><span><b>Reticle:</b> a thin cross and a ring that goes from green to yellow to red, then burns at full charge.</span></li><li><i class="coin"></i><span><b>No falloff:</b> the damage is the same at any range. 3 rounds.</span></li></ul></div></div>
+  </div>
+</section>
+<section class="band" id="glock">
+  <div class="wrap">
+    <h2>Glock20</h2>
+    <p class="lead">A pistol that rolls a twenty-sided die for every shot. The number is the damage.</p>
+<div class="two"><figure>
+      <video src="video/glock.mp4" poster="img/glock.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="Close view: a pistol fires at an enemy beside a red twenty-sided die that stops on a number each time; a 20 bursts with gold light, then a 1 turns the die black and the gun explodes"></video>
+      <figcaption>A 7, a 13, a glowing 20, a 4, and then a 1.</figcaption>
+    </figure><div><div class="figs"><div><b>5%</b><span>a 20: 40 damage</span></div><div><b>15%</b><span>a 1: it blows up in your hand</span></div><div><b>2–19</b><span>that much damage</span></div></div><ul class="rules"><li><i class="coin"></i><span><b>The die:</b> it sits beside the crosshair and stops on the number you rolled.</span></li><li><i class="coin"></i><span><b>Odds:</b> 2 to 11 come up a little more often than 12 to 19.</span></li><li><i class="coin"></i><span><b>A natural 20:</b> gets a louder shot, a rifle clip ping with chains behind it, and a short pause to enjoy it.</span></li></ul></div></div>
+  </div>
+</section>
+<section class="band alt" id="bowling">
+  <div class="wrap">
+    <h2>Bowling Bomb</h2>
+    <p class="lead">A bowling ball with a fuse. Roll it, then watch it go.</p>
+<div class="two"><figure>
+      <video src="video/bowling.mp4" poster="img/bowling.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="A unit rolls a black bowling ball; the camera follows it along the ground to three enemies, where it explodes and throws them into the air"></video>
+      <figcaption>The camera follows the ball until it goes off, then comes back to you.</figcaption>
+    </figure><div><ul class="rules"><li><i class="coin"></i><span><b>Rolling:</b> about 20 m on the flat. It goes off after 6 s, or as soon as it touches a unit.</span></li><li><i class="coin"></i><span><b>Blast:</b> 1.7 times the size of the Bazooka's.</span></li><li><i class="coin"></i><span><b>The camera:</b> follows the ball while your unit waits. Press Jump to come back early.</span></li></ul></div></div>
+  </div>
+</section>
+<section class="band" id="hook">
+  <div class="wrap">
+    <h2>Grappling hook: hanging on</h2>
+    <p class="lead">Hook a wall or a ceiling and you now stay there, dead still, until you decide to leave.</p>
+<div class="two"><figure>
+      <video src="video/hook.mp4" poster="img/hook.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="A unit fires a grappling hook at a tall orange wall, flies up to it, hangs there looking round, then jumps away"></video>
+      <figcaption>Up to the wall, a look around, and off again.</figcaption>
+    </figure><div><ul class="rules"><li><i class="coin s"></i><span><b>Letting go:</b> jump away, or tap the TECH key. The charge is only spent then.</span></li><li><i class="coin s"></i><span><b>Between turns:</b> you stay hanging, with your action token still in the hook.</span></li><li><i class="coin s"></i><span><b>Hands free:</b> your other items work while you hang there.</span></li><li><i class="coin s"></i><span><b>More of them:</b> six more hooks around the map, and ramming someone with one hits harder than before.</span></li></ul></div></div>
+  </div>
+</section>
+<section class="band alt" id="matches">
+  <div class="wrap">
+    <h2>Match options, four teams and online</h2>
+    <p class="lead">Every match now starts on one screen, which is also the online lobby.</p>
+<div class="two"><figure><img src="img/lobby.jpg" alt="The Match Options screen: sliders for teams, players per team and turn time, scaling for damage, health, speed and knockback, a map seed, item switches and a player list" width="960" height="540" loading="lazy"><figcaption>Match Options, set up for four teams.</figcaption></figure><figure><img src="img/four_teams.jpg" alt="A blue unit on a white platform, with a roster of four teams, red, blue, green and yellow, in the top left corner" width="960" height="540" loading="lazy"><figcaption>Green and Yellow join Red and Blue.</figcaption></figure></div><div class="two"><div><h3 style="margin-top:0">Setting up</h3><ul class="rules"><li><i class="coin"></i><span><b>Teams:</b> 2 to 4 of them, up to 24 units in all.</span></li><li><i class="coin"></i><span><b>Scaling:</b> damage, health, run speed and knockback.</span></li><li><i class="coin"></i><span><b>Items:</b> pick a starting item and switch any item off.</span></li><li><i class="coin"></i><span><b>Fat Mode:</b> no stamina, 20% slower, and no wall jumps unless you find Roller Skates.</span></li></ul></div><div><h3 style="margin-top:0">Online</h3><ul class="rules"><li><i class="coin s"></i><span><b>Full team matches:</b> each player runs a whole team, the same as in a local match. This replaces the old one-unit mode.</span></li><li><i class="coin s"></i><span><b>Who is in charge:</b> the machine of whoever is playing their turn decides what happens, then hands over to the next.</span></li><li><i class="coin s"></i><span><b>Dropouts:</b> a player who freezes can pick up again. If they leave, the host takes over.</span></li></ul></div></div>
+  </div>
+</section>
+<section class="band" id="map">
+  <div class="wrap">
+    <h2>A map that reshuffles</h2>
+    <p class="lead">Two ways to make the same arena feel new, both set by the map seed.</p>
+<div class="two"><figure><img src="img/scramble.jpg" alt="Two top-down diagrams of the arena side by side: the same coloured platforms, with the four quarters swapped and turned in the second" width="1200" height="600" loading="lazy"><figcaption>The normal map, and the same map scrambled. Each colour is one quarter.</figcaption></figure><div><ul class="rules"><li><i class="coin"></i><span><b>Scramble Map:</b> swaps the four quarters of the arena and gives each a quarter turn or more. Same seed, same map.</span></li><li><i class="coin"></i><span><b>Items by rarity:</b> each type has a limit: 4 TECH, 6 BOONS, 8 DEFENSE, and weapons in the remaining spots.</span></li><li><i class="coin"></i><span><b>Randomize Items:</b> now keeps each spot's type and deals its items from the map seed. It is on as standard.</span></li><li><i class="coin"></i><span><b>The Museum:</b> came down from the sky and sits on the ground beside the Hub.</span></li><li><i class="coin"></i><span><b>Shelved:</b> Hologram Man and Bullet Time are out for now.</span></li></ul></div></div>
+  </div>
+</section>
+<section class="band alt" id="tools">
+  <div class="wrap">
+    <h2>Dev mode and settings</h2>
+    <p class="lead">A spawn menu for trying things out, and a proper settings screen.</p>
+<div class="two"><figure><img src="img/spawn_menu.jpg" alt="The spawn menu open over the game, with tiles for coins and dummies, and a red dummy being dragged into the world" width="960" height="540" loading="lazy"><figcaption>Dragging a dummy out of the spawn menu.</figcaption></figure><div><ul class="rules"><li><i class="coin s"></i><span><b>Spawn menu:</b> press ~ in dev mode. Double-click to drop something in front of you, or drag it into place.</span></li><li><i class="coin s"></i><span><b>Anything moves:</b> drag things in the world, right-click to clone or delete them, and undo it all with a button.</span></li><li><i class="coin s"></i><span><b>Switches:</b> unlimited ammo, unlimited tokens, and the time of day.</span></li></ul></div></div><div class="grid"><figure><img src="img/keybinds.jpg" alt="The Settings screen on its Keybinds tab, with two keys for every action" width="960" height="540" loading="lazy"><figcaption>Every key can be changed, with room for two each.</figcaption></figure><figure><img src="img/names.jpg" alt="The Settings screen on its Player tab, with a player name and names for eight units" width="960" height="540" loading="lazy"><figcaption>Name your team. Units wear their names on their faces.</figcaption></figure></div>
+  </div>
+</section>
+<section class="band" id="small">
+  <div class="wrap">
+    <h2>Reticles</h2>
+    <p class="lead">Each item has its own reticle, and at most three show at once.</p>
+<ul class="rules"><li><i class="coin"></i><span><b>New ones:</b> the Shotgun's brackets, the NoScoper's ring, the Glock20's die, and a thin line over the Slaying Card that leans with it and shoots outward as you throw.</span></li><li><i class="coin"></i><span><b>Sharing the screen:</b> a weapon, a hook and a third item can all show theirs. Two of the same type never overlap.</span></li></ul>
+  </div>
+</section>
+<section class="band alt" id="issues">
+  <div class="wrap">
+    <h2>Not checked yet</h2>
+    <p class="lead">Loose ends from these changes.</p>
+<ul class="issues">
+      <li><b>The whole test suite</b> has not been run since the Museum moved. The tests for the card, deaths, killcams and online matches were run and pass.</li>
+      <li><b>Still failing from before:</b> one check in the map test and one in the match test.</li>
+      <li class="ok"><b>Online</b> has been tested between copies of the game on one PC, including with lag and dropouts, not over the internet.</li>
+    </ul>
+  </div>
+</section>
+<script>
+// Clips play while they're on screen. Not if you'd rather have less motion: then they wait for a click.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+    if(e.isIntersecting){if(!v.dataset.stopped)v.play().catch(()=>{})}
+    else if(!v.paused){v.dataset.auto=1;v.pause()}}),{threshold:.35});
+  document.querySelectorAll('video').forEach(v=>{
+    v.addEventListener('pause',()=>{if(v.dataset.auto)delete v.dataset.auto;else v.dataset.stopped=1});
+    v.addEventListener('play',()=>{delete v.dataset.stopped});
+    seen.observe(v)});
+}
+</script>
+</body>
+</html>
