@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sloppo changes, Dec 16 Part Deux</title>
+<meta name="description" content="A map editor inside the game: fly around, rebuild the arena, raise the sea, and drop your own models in without letting any code through. Update notes for Sloppo with 60 fps clips.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f2230;--band:#14303f;--deep:#0a1822;--ink:#eef4f6;--soft:#b5c8d0;--gold:#f2b63d;--sea:#5fd0e6;--line:#26485a;--red:#ff7a6b}
+:root[data-theme=light]{color-scheme:light;--bg:#eef5f6;--band:#e0ecee;--deep:#0f2532;--ink:#12212a;--soft:#43575f;--gold:#9c6a08;--sea:#16798b;--line:#c7d8dc;--red:#b8362a}
+@media(prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--bg:#eef5f6;--band:#e0ecee;--deep:#0f2532;--ink:#12212a;--soft:#43575f;--gold:#9c6a08;--sea:#16798b;--line:#c7d8dc;--red:#b8362a}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.2vw,54px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+h3{font-size:22px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+img,video{max-width:100%;height:auto;display:block;border-radius:10px}
+code{font:600 14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--band)}
+.hero{background:var(--deep);color:#eef4f6}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{color:#c6d7de;font-size:18px}
+.hero .gif video{border:3px solid #5fd0e6;box-shadow:0 0 40px rgba(95,208,230,.25)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:16px 0 4px}
+.stat b{display:block;font:800 34px/1 "Baloo 2",Nunito,sans-serif;color:#f2b63d}
+.stat span{font-size:14px;color:#9db3bc}
+.commits{display:grid;gap:8px;margin-top:18px}
+.commit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:baseline}
+.commit code{color:#f2b63d}
+.commit span{color:#eef4f6;font-size:15px}
+.commit small{grid-column:2;color:#9db3bc;font-size:13.5px}
+details.more{margin-top:10px;color:#c6d7de}
+details.more summary{cursor:pointer;font-weight:700;color:#f2b63d;min-height:44px;display:flex;align-items:center}
+nav.scroll{scrollbar-width:none;display:flex;gap:8px;padding:12px max(5vw,16px);background:var(--deep);border-top:1px solid #1e3a4a;position:sticky;top:0;z-index:5;overflow-x:auto}
+nav.scroll a{flex:none;color:#eef4f6;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:999px;background:#1a3646;min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:#5fd0e6;color:#0a1822;outline:none}
+@media(max-width:900px){nav.scroll{position:static}}
+.lead{font-size:18px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start;margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+figure{margin:0}
+figcaption{font-size:14.5px;color:var(--soft);margin-top:8px;line-height:1.45}
+.rules{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.rules li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe6a6,#f2b63d 55%,#a8730c);margin-top:4px;box-shadow:0 0 0 2px rgba(242,182,61,.25)}
+.coin.s{background:radial-gradient(circle at 35% 35%,#d8f7ff,#5fd0e6 55%,#16798b);box-shadow:0 0 0 2px rgba(95,208,230,.3)}
+.figs{display:flex;flex-wrap:wrap;gap:10px 30px;margin:14px 0 6px}
+.figs div b{display:block;font:800 30px/1 "Baloo 2",Nunito,sans-serif;color:var(--gold)}
+.figs div span{font-size:14px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+.bars{display:grid;gap:14px;margin-top:18px;max-width:760px}
+.bar{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:4px 14px;align-items:center}
+.bar>span{font-weight:700;font-size:15px}
+.track{display:grid;gap:4px}
+.track i{display:block;height:14px;border-radius:7px;background:var(--line)}
+.track i.now{background:var(--sea)}
+.track small{font-size:13.5px;color:var(--soft)}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr)}}
+.issues{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.issues li{border-left:4px solid var(--red);padding:4px 0 4px 14px}
+.issues li.ok{border-color:var(--soft)}
+@media(max-width:760px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+video{width:100%;background:#0a1822}
+.grid video{border-radius:10px}
+.wide{max-width:960px;margin-top:22px}
+
+.wide{max-width:none}
+.flow{list-style:none;counter-reset:n;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.flow li{counter-increment:n;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.alt .flow li{background:var(--bg)}
+.flow li::before{content:counter(n);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--deep);font:800 17px/1 "Baloo 2",Nunito,sans-serif;margin-bottom:8px}
+.flow b{display:block;font-size:17px;line-height:1.25;margin-bottom:4px}
+.flow span{font-size:15px;color:var(--soft);line-height:1.45;display:block}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px clamp(16px,3vw,36px);margin-top:8px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.track i.was{background:var(--soft);opacity:.55}
+</style>
+</head>
+<body>
+<div class="devlog-bar" style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px max(5vw,16px);background:#07131b;font:700 15px Nunito,system-ui,sans-serif"><b style="color:#f2b63d;margin-right:auto">Sloppo (Working Title) Devlog</b><a style="color:#eef4f6;text-decoration:none;padding:8px 12px;border-radius:999px;background:#18303d;min-height:40px;display:inline-flex;align-items:center" href="../">All updates</a><a style="color:#eef4f6;text-decoration:none;padding:8px 12px;border-radius:999px;background:#18303d;min-height:40px;display:inline-flex;align-items:center" href="../2026-12-16/">← Dec 16</a><span></span></div>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Sloppo, December 16 Part Deux: build your own map</h1>
+      <p>There’s a map editor in the game now. Fly around the arena, pick up the buildings, raise the sea and knock down the walls. Drop your own models onto the window and climb on them a moment later.</p>
+      <div class="stats">
+        <div class="stat"><b>10</b><span>commits</span></div>
+        <div class="stat"><b>312</b><span>files changed</span></div>
+        <div class="stat"><b>+19,890</b><span>lines added (−1,044)</span></div>
+      </div>
+      <details class="more">
+        <summary>All 10 commits</summary>
+        <div class="commits"><div class="commit"><code>6ccd9b7</code><span>Fat Mode: one stamina of your own, for a double jump only</span><small>Dec 16, 03:40</small></div><div class="commit"><code>9ba3d92</code><span>Card leans harder and turns on the right way; match stats count every weapon; a third less frame time</span><small>Dec 16, 08:51</small></div><div class="commit"><code>a769002</code><span>Arena 2 to edit by hand, 37 map prefabs, and the Museum only in Solo Test</span><small>Dec 16, 09:41</small></div><div class="commit"><code>c37012f</code><span>Editor Mode with an in-game map editor (Sculptor mode), and the Prefabulous map</span><small>Dec 16, 11:34</small></div><div class="commit"><code>2d6bbcf</code><span>Rockhill prefab, made in Sculptor mode</span><small>Dec 16, 12:23</small></div><div class="commit"><code>d289cc6</code><span>Sculptor mode works with the reticle; cheats move into the dev window</span><small>Dec 16, 12:56</small></div><div class="commit"><code>de75f1d</code><span>Dev window gives items to units; sweep-select needs the button, Ctrl+wheel lifts</span><small>Dec 16, 13:21</small></div><div class="commit"><code>81ee766</code><span>Drop models and materials onto the game; outlines that fit; double-click to hold</span><small>Dec 16, 14:32</small></div><div class="commit"><code>520fc88</code><span>Nothing from outside can run code; the World is one object; steadier handles</span><small>Dec 16, 16:12</small></div><div class="commit"><code>f6e93c5</code><span>Arena without turrets; quick hovering, budget meter; imports stay local</span><small>Dec 16, 16:55</small></div></div>
+      </details>
+    </div>
+    <figure class="gif">
+      <video src="video/build.mp4" poster="img/build.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="An empty sea fills with hills, scaffolds, a crane, trees and odd shapes, then a Christmas tree, gingerbread houses and a train; the water rises over it and falls, the walls drop away and the sky turns orange"></video>
+      <figcaption style="color:#9db3bc">From nothing to this, with every piece put there through the editor (by a script, in time with the camera).</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#sculpt">Sculptor mode</a>
+  <a href="#world">Move the sea</a>
+  <a href="#import">Your own models</a>
+  <a href="#safe">Files can’t bite</a>
+  <a href="#speed">Keeping it quick</a>
+  <a href="#rest">Also</a>
+  <a href="#issues">To check</a>
+  
+</nav>
+
+<section class="band" id="sculpt">
+  <div class="wrap">
+    <h2>Sculptor mode</h2>
+    <p class="lead">Press B and you hop up, hover, and fly through everything. From there the whole map is yours to pick up and rearrange.</p>
+<div class="wide"><figure><video src="video/sculpt.mp4" poster="img/sculpt.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Flying over the water in Sculptor mode: a mushroom is picked up, made bigger and set on the roof of a building frame; the building is copied twice; then everything is selected and lifted out of the water"></video><figcaption>A mushroom gets a promotion, one building becomes three, and then the lot of them leave the water.</figcaption></figure></div><div class="cols"><div><h3>With the reticle</h3><ul class="rules"><li><i class="coin"></i><span><b>Pick it up:</b> hold the left button on a thing and it goes where you look. Or double-click to keep it in hand, and click to put it down.</span></li><li><i class="coin"></i><span><b>The wheel:</b> pushes it away and pulls it in. With Shift it grows and shrinks, with Ctrl it goes straight up and down. Q and E turn it.</span></li><li><i class="coin"></i><span><b>Several at once:</b> hold Shift and sweep over them.</span></li></ul></div><div><h3>With the cursor</h3><ul class="rules"><li><i class="coin s"></i><span><b>Press ~:</b> for the editor window and a mouse. Drag things about, draw a box round them, or use the handles.</span></li><li><i class="coin s"></i><span><b>Undo everything:</b> every change is one step, and nothing is really gone while it can still be undone.</span></li><li><i class="coin s"></i><span><b>Save it:</b> straight into the map, as a new map, or as a prefab to use again.</span></li></ul></div></div><div class="two"><figure><video src="video/handles.mp4" poster="img/handles.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Close up: move arrows on a spiral ramp shrink away and rotation rings grow in, then resize handles, while a small blue gear beside them turns"></video><figcaption>Scroll over the handles and they change from move to turn to resize. The little gear rolls with your wheel.</figcaption></figure><div><h3 style="margin-top:0">Thirty-eight pieces to build with</h3><p>Ramps, tunnels and archways, a construction kit that all fits one grid, and some things that just seemed like a good idea at the time.</p><ul class="rules"><li><i class="coin"></i><span><b>Resizable:</b> every piece can be stretched, and each has its own settings.</span></li><li><i class="coin"></i><span><b>They stand in the water:</b> a piece on the surface gets legs down to the sea floor by itself.</span></li><li><i class="coin"></i><span><b>Items and turrets too:</b> drag any item, dummy, trampoline or turret out of the window. Drop an item on a unit and they have it.</span></li></ul></div></div><div class="wide"><figure><img src="img/pieces.jpg" alt="Thirty-eight small pictures of map pieces: blocks, ramps and tunnels, scaffolds and a crane, trees, rocks and hills, and odd shapes such as a donut, cheese and a twisted ring" width="1576" height="1068" loading="lazy"><figcaption>All of them, as the editor shows them.</figcaption></figure></div><div class="wide"><figure><video src="video/gallery.mp4" poster="img/gallery.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="A flight over two white islands with mushrooms, hills, rock arches, scaffolds and a crane standing on them"></video><figcaption>Prefabulous, a new map with one of everything on it.</figcaption></figure></div>
+  </div>
+</section>
+<section class="band alt" id="world">
+  <div class="wrap">
+    <h2>Move the sea</h2>
+    <p class="lead">The water, the floor and the walls are one object now. Right-click the ground and the whole world gets handles.</p>
+<div class="wide"><figure><video src="video/flood.mp4" poster="img/flood.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="A menu is opened on the water in a busy arena; the green arrow is dragged up and the sea rises twenty metres over the platforms, then drops far below where it was"></video><figcaption>Arena 2, twenty metres deeper. Then not.</figcaption></figure></div><div class="two"><figure><video src="video/walls.mp4" poster="img/walls.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Looking down on a small town in a walled sea: three of the tall walls are dragged down to almost nothing, then the sea is made narrower and turned"></video><figcaption>Walls down, sea narrower, and a bit of a turn.</figcaption></figure><div><ul class="rules"><li><i class="coin"></i><span><b>The ground:</b> goes up and down 20 m, sideways, and round. It can be anything from 60 to 800 m across.</span></li><li><i class="coin"></i><span><b>The walls:</b> always fit round it. Each has a blue arrow for its height, or drag the wall itself.</span></li><li><i class="coin"></i><span><b>Deadly or not:</b> the same menu lays a safe flat floor over the water.</span></li><li><i class="coin"></i><span><b>Hard to do by accident:</b> the world can’t be picked up or deleted with everything else, and it can’t be made so small or so far off that you lose it.</span></li></ul></div></div>
+  </div>
+</section>
+<section class="band" id="import">
+  <div class="wrap">
+    <h2>Bring your own models</h2>
+    <p class="lead">Drag a model file onto the game window. A moment later you can stand on it.</p>
+<div class="wide"><figure><video src="video/import.mp4" poster="img/import.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Five model files are dragged onto the editor window and turn into tiles: a burger, a duck, a Christmas tree, a train and a gingerbread house. The house is made ten times bigger and dragged onto the map, followed by the tree and the duck"></video><figcaption>Five files in, three on the map. The house arrived no taller than you are, so it gets the “10 times bigger” treatment.</figcaption></figure></div><div class="two"><figure><video src="video/village.mp4" poster="img/village.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="An orange unit jumps off the roof of a gingerbread house onto a toy train, runs along its carriages past a giant snowman, and jumps off the engine"></video><figcaption>They’re solid, so they’re level design.</figcaption></figure><figure><img src="img/village_sunset.jpg" alt="A holiday village at sunset: gingerbread houses, a train, a snowman, presents, a mug, a burger and a big yellow duck on a platform in the sea" width="1280" height="720" loading="lazy"><figcaption>Every object here started as a file dragged onto the window.</figcaption></figure></div><div class="cols"><div><h3>What it takes</h3><ul class="rules"><li><i class="coin"></i><span><b>Models:</b> GLB, glTF, FBX, OBJ and STL, or a zip with up to 60 of them.</span></li><li><i class="coin"></i><span><b>Pictures:</b> PNG, JPG, WebP, TGA and BMP. Colour, bumps and roughness are matched up by their names.</span></li><li><i class="coin"></i><span><b>Materials:</b> plain Godot materials and .mtl files.</span></li></ul></div><div><h3>What it sorts out for you</h3><ul class="rules"><li><i class="coin s"></i><span><b>In the background:</b> you keep flying while it works. A tile shows what’s busy, new, or needs a look.</span></li><li><i class="coin s"></i><span><b>Missing textures:</b> it searches the folders round the model. If one is nowhere, that part wears a pulsing stand-in until you give it something.</span></li><li><i class="coin s"></i><span><b>Odd sizes:</b> a model that’s clearly in the wrong units is brought to a sensible size, and it tells you.</span></li><li><i class="coin s"></i><span><b>Solid:</b> each gets a simple collision shape, and smaller versions for far away.</span></li></ul></div></div><h3>Paint with anything</h3><div class="wide"><figure><video src="video/paint.mp4" poster="img/paint.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Five texture pictures are dropped onto the Materials tab, then dragged one by one onto a building, a tower, a donut, a block and an arch; then lava covers the whole floor and tiles cover a wall"></video><figcaption>Gold brick for the building, lava for the tower, tiles for the donut. Then lava for the entire floor, because why stop.</figcaption></figure></div><div class="wide"><figure><img src="img/painted.jpg" alt="A platform with a donut, an ice block and a lava tower, in the middle of a glowing lava floor with a red tiled wall behind it" width="1280" height="720" loading="lazy"><figcaption>The result. It’s a fixer-upper.</figcaption></figure></div><p class="note">The cursor and the dragged files are drawn onto these clips, because a screen recording of the game can’t see them. The editor does the rest for real. Models: KayKit’s Holiday and Restaurant packs and a lone duck. Textures: Screaming Brain Studios. All CC0.</p>
+  </div>
+</section>
+<section class="band alt" id="safe">
+  <div class="wrap">
+    <h2>Files can’t bite</h2>
+    <p class="lead">Letting people drop files into a game is a good way to let in things you didn’t invite. So there’s one rule: what comes from outside can be a look, and never code.</p>
+<div class="wide"><figure><video src="video/refuse.mp4" poster="img/refuse.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Six files are dropped on the game: a duck, a script, a map scene, a program, a material and a broken model. Cards appear down the side: the duck has a green tick, the other five are red and say why"></video><figcaption>A duck, and five files that aren’t staying.</figcaption></figure></div><p style="margin-top:22px">In Godot, opening a scene or a resource file runs any script tucked inside it, there and then. Looking through the file for anything suspicious first doesn’t help much, because there are always more ways to hide things. So the game doesn’t open them at all.</p><h3>What happens to a model on its way in</h3><ol class="flow"><li><b>Is it on the list?</b><span>A short list of file types gets in. Scripts, scenes, shaders and programs are turned away, and stay in their zip.</span></li><li><b>Taken apart</b><span>It’s read as plain data. Numbers that point at something are checked, and so is how big a picture will be before it’s unpacked.</span></li><li><b>Built again, clean</b><span>glTF models are put back together from only the shapes, materials and pictures. Nothing left in them points at another file.</span></li><li><b>Past the gate</b><span>Everything the game loads goes through one gate. It only opens for the game’s own files, and ones this copy of the game made itself.</span></li></ol><h3>Trying to break it</h3><div class="figs"><div><b>6 of 6</b><span>attack files worked on the first version</span></div><div><b>0 of 6</b><span>work now</span></div><div><b>3,120</b><span>deliberately damaged files: no crash, no freeze</span></div><div><b>486</b><span>ordinary models still import fine</span></div></div><div class="two"><figure><img src="img/refused.jpg" alt="A column of notices: a material that has a shader, a duck that is ready, a damaged file, and free_skins.gd, best_map.tscn and setup.exe, which are code and can’t be brought in" width="740" height="848" loading="lazy"><figcaption>It always says why.</figcaption></figure><div><ul class="rules"><li><i class="coin"></i><span><b>Hidden scripts:</b> a model whose “picture” is really a script file. A material with one tucked between its settings.</span></li><li><i class="coin"></i><span><b>Booby traps:</b> a tiny picture that unpacks into gigabytes, a zip that claims to hold 4 GB, and a model whose parts contain each other, which would have kept the game busy for ever.</span></li><li><i class="coin"></i><span><b>Wandering off:</b> zips and models that point at files elsewhere on your computer. They only get to see their own folders.</span></li><li><i class="coin"></i><span><b>Other players:</b> can name things your game already has, and nothing else.</span></li></ul><p style="margin-top:16px">All of those are now a test that runs with the others. It also made importing faster: that same pile of 486 models went from 124 seconds to 65.</p></div></div>
+  </div>
+</section>
+<section class="band" id="speed">
+  <div class="wrap">
+    <h2>Keeping it quick</h2>
+    <p class="lead">A map editor lets you build something your computer can’t run. Now it tells you.</p>
+<div class="two"><figure><video src="video/budget.mp4" poster="img/budget.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="The editor window’s budget bar fills up from green to yellow to red as a hundred coins and then rows of dummies are added to the map"></video><figcaption>A hundred coins, then a small crowd. The crowd is what does it.</figcaption></figure><div><ul class="rules"><li><i class="coin"></i><span><b>The budget bar:</b> adds up what everything on the map costs: frame time, video memory and loading. Click it for the details.</span></li><li><i class="coin"></i><span><b>Measured:</b> the costs come from timing each kind of thing on a laptop with an RTX 4060.</span></li><li><i class="coin"></i><span><b>Units are expensive:</b> one costs about as much as 300 plain blocks. The whole of Arena 2 uses 19% of the budget.</span></li><li><i class="coin"></i><span><b>Only advice:</b> it warns you, and never stops you.</span></li></ul></div></div><h3>The editor itself got lighter</h3><div class="bars"><div class="bar"><span>Pointing at a scaffold</span><div class="track"><i class="was" style="width:100.0%"></i><small>Before: 139 ms</small><i class="now" style="width:1.4%"></i><small>Now: 2 ms</small></div></div><div class="bar"><span>Added to each frame on Arena 2</span><div class="track"><i class="was" style="width:100.0%"></i><small>Before: 4 ms</small><i class="now" style="width:15.0%"></i><small>Now: 0.6 ms</small></div></div></div><p class="note">Each row has its own scale. The first was a proper hitch: Godot rebuilt the whole shape each time its outline was switched on or off.</p>
+  </div>
+</section>
+<section class="band alt" id="rest">
+  <div class="wrap">
+    <h2>Also in this one</h2>
+    <p class="lead">Smaller things from the same day.</p>
+<div class="two"><figure><img src="img/menu.jpg" alt="The Editor Mode screen: pick a map, name a new one, choose options, and a list of keys" width="1280" height="720" loading="lazy"><figcaption>Editor Mode has its own screen, and makes new empty maps.</figcaption></figure><div><ul class="rules"><li><i class="coin"></i><span><b>Editor Mode:</b> replaces the old Solo Test. It’s one player for now, and stays out of matches.</span></li><li><i class="coin"></i><span><b>Every key can be changed:</b> the editor’s keys have their own tab, and it warns you when two clash.</span></li><li><i class="coin"></i><span><b>Arena 2:</b> a copy of the arena to edit by hand. The first one lost its turrets.</span></li><li><i class="coin"></i><span><b>The Slaying Card:</b> leans harder, and its low edge skims the ground instead of catching on it.</span></li><li><i class="coin"></i><span><b>A third less frame time:</b> in matches, from things that were being drawn or counted for no reason.</span></li><li><i class="coin"></i><span><b>Fixed:</b> units turning solid black in some spots, and green lines across the screen when looking down.</span></li></ul></div></div>
+  </div>
+</section>
+<section class="band" id="issues">
+  <div class="wrap">
+    <h2>Not checked yet</h2>
+    <p class="lead">Loose ends from these changes.</p>
+<ul class="issues"><li><b>Maps stay put:</b> a player can’t send someone their map yet. A map file can hold code, so sharing needs a safer format first.</li><li><b>Sounds, videos and animations</b> can’t be brought in yet.</li><li><b>The whole test suite</b> was last run before the budget bar and the faster outlines. The tests for everything that changed since pass.</li><li><b>Still failing from before:</b> one check for tiny judders when flying up fast.</li><li class="ok"><b>A bug in Godot’s own picture or FBX reader</b> could still crash the game while it imports something.</li></ul>
+  </div>
+</section>
+<script>
+// Clips play while they're on screen. Not if you'd rather have less motion: then they wait for a click.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+    if(e.isIntersecting){if(!v.dataset.stopped)v.play().catch(()=>{})}
+    else if(!v.paused){v.dataset.auto=1;v.pause()}}),{threshold:.35});
+  document.querySelectorAll('video').forEach(v=>{
+    v.addEventListener('pause',()=>{if(v.dataset.auto)delete v.dataset.auto;else v.dataset.stopped=1});
+    v.addEventListener('play',()=>{delete v.dataset.stopped});
+    seen.observe(v)});
+}
+
+</script>
+</body>
+</html>
