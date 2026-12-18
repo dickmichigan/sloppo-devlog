@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sloppo changes, Dec 18</title>
+<!-- link previews (Discord and others) -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sloppo (Working Title) Devlog">
+<meta property="og:url" content="https://dickmichigan.github.io/sloppo-devlog/2026-12-18/">
+<meta property="og:title" content="Dec 18: the map breaks now">
+<meta property="og:description" content="Explosions blow real holes in the map and everything on it. Plus SUPER items, a gun you fire by shouting BANG, a mask you can swim in, WORM MODE, and lights and map files in the map editor.">
+<meta property="og:image" content="https://dickmichigan.github.io/sloppo-devlog/og/2026-12-18.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A platform in the water packed with Christmas models, cars and blocks, blown full of holes down to the water">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2b63d">
+<!-- /link previews -->
+<meta name="description" content="Rattek, the new destruction engine: explosions blow holes in the map and in every model on it. Two SUPER items, four weapons, the Re-Breather, WORM MODE, map editor lights and map files. Update notes for Sloppo with 60 fps clips.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f2230;--band:#14303f;--deep:#0a1822;--ink:#eef4f6;--soft:#b5c8d0;--gold:#f2b63d;--sea:#5fd0e6;--line:#26485a;--red:#ff7a6b}
+:root[data-theme=light]{color-scheme:light;--bg:#eef5f6;--band:#e0ecee;--deep:#0f2532;--ink:#12212a;--soft:#43575f;--gold:#9c6a08;--sea:#16798b;--line:#c7d8dc;--red:#b8362a}
+@media(prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--bg:#eef5f6;--band:#e0ecee;--deep:#0f2532;--ink:#12212a;--soft:#43575f;--gold:#9c6a08;--sea:#16798b;--line:#c7d8dc;--red:#b8362a}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.2vw,54px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+h3{font-size:22px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+img,video{max-width:100%;height:auto;display:block;border-radius:10px}
+code{font:600 14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--band)}
+.hero{background:var(--deep);color:#eef4f6}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{color:#c6d7de;font-size:18px}
+.hero .gif video{border:3px solid #5fd0e6;box-shadow:0 0 40px rgba(95,208,230,.25)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:16px 0 4px}
+.stat b{display:block;font:800 34px/1 "Baloo 2",Nunito,sans-serif;color:#f2b63d}
+.stat span{font-size:14px;color:#9db3bc}
+.commits{display:grid;gap:8px;margin-top:18px}
+.commit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:baseline}
+.commit code{color:#f2b63d}
+.commit span{color:#eef4f6;font-size:15px}
+.commit small{grid-column:2;color:#9db3bc;font-size:13.5px}
+details.more{margin-top:10px;color:#c6d7de}
+details.more summary{cursor:pointer;font-weight:700;color:#f2b63d;min-height:44px;display:flex;align-items:center}
+nav.scroll{scrollbar-width:none;display:flex;gap:8px;padding:12px max(5vw,16px);background:var(--deep);border-top:1px solid #1e3a4a;position:sticky;top:0;z-index:5;overflow-x:auto}
+nav.scroll a{flex:none;color:#eef4f6;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:999px;background:#1a3646;min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:#5fd0e6;color:#0a1822;outline:none}
+@media(max-width:900px){nav.scroll{position:static}}
+.lead{font-size:18px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start;margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+figure{margin:0}
+figcaption{font-size:14.5px;color:var(--soft);margin-top:8px;line-height:1.45}
+.rules{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.rules li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe6a6,#f2b63d 55%,#a8730c);margin-top:4px;box-shadow:0 0 0 2px rgba(242,182,61,.25)}
+.coin.s{background:radial-gradient(circle at 35% 35%,#d8f7ff,#5fd0e6 55%,#16798b);box-shadow:0 0 0 2px rgba(95,208,230,.3)}
+.figs{display:flex;flex-wrap:wrap;gap:10px 30px;margin:14px 0 6px}
+.figs div b{display:block;font:800 30px/1 "Baloo 2",Nunito,sans-serif;color:var(--gold)}
+.figs div span{font-size:14px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+.bars{display:grid;gap:14px;margin-top:18px;max-width:760px}
+.bar{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:4px 14px;align-items:center}
+.bar>span{font-weight:700;font-size:15px}
+.track{display:grid;gap:4px}
+.track i{display:block;height:14px;border-radius:7px;background:var(--line)}
+.track i.now{background:var(--sea)}
+.track small{font-size:13.5px;color:var(--soft)}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr)}}
+.issues{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.issues li{border-left:4px solid var(--red);padding:4px 0 4px 14px}
+.issues li.ok{border-color:var(--soft)}
+@media(max-width:760px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+video{width:100%;background:#0a1822}
+.grid video{border-radius:10px}
+.wide{max-width:960px;margin-top:22px}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-top:16px}
+.mini figcaption{margin-top:4px}
+</style>
+</head>
+<body>
+<div class="devlog-bar" style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px max(5vw,16px);background:#07131b;font:700 15px Nunito,system-ui,sans-serif"><b style="color:#f2b63d;margin-right:auto">Sloppo (Working Title) Devlog</b><a style="color:#eef4f6;text-decoration:none;padding:8px 12px;border-radius:999px;background:#18303d;min-height:40px;display:inline-flex;align-items:center" href="../">All updates</a><a style="color:#eef4f6;text-decoration:none;padding:8px 12px;border-radius:999px;background:#18303d;min-height:40px;display:inline-flex;align-items:center" href="../2026-12-16-2/">← Dec 16 Part Deux</a><span></span></div>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Sloppo, December 18: the map breaks now</h1>
+      <p>Explosions blow real holes in the map now, and in everything standing on it. The destruction engine behind that, <b>Rattek</b>, was rebuilt twice in two days. Also new: SUPER items, four weapons (one of them fired by shouting), a mask you can swim in, WORM MODE, and lights and map files in the map editor.</p>
+      <div class="stats">
+        <div class="stat"><b>27</b><span>commits</span></div>
+        <div class="stat"><b>559</b><span>files changed</span></div>
+        <div class="stat"><b>+34,958</b><span>lines added (−243)</span></div>
+      </div>
+      <details class="more">
+        <summary>All 27 commits</summary>
+        <div class="commits"><div class="commit"><code>e0ec807</code><span>Explosions blow holes in the map; EVIL Test Bomb</span><small>Dec 16, 20:36</small></div><div class="commit"><code>5fa7583</code><span>SUPER items, and the EVIL Test Bomb as the first one</span><small>Dec 16, 21:07</small></div><div class="commit"><code>1a7e9ab</code><span>The Savescum: a SUPER that takes the game back</span><small>Dec 16, 21:57</small></div><div class="commit"><code>b450b1e</code><span>WORM MODE: a boon that turns you into a worm, with copies that pop off</span><small>Dec 17, 00:45</small></div><div class="commit"><code>9a809fd</code><span>Worm: solid body, ceilings, smooth ledges, quicker</span><small>Dec 17, 05:41</small></div><div class="commit"><code>06e0cc1</code><span>Worm: smooth tail</span><small>Dec 17, 06:21</small></div><div class="commit"><code>96a0ea0</code><span>Landmine and Big Bullet Bertha; holes as fine as each weapon wants</span><small>Dec 17, 07:14</small></div><div class="commit"><code>0721581</code><span>The Banger: a revolver you fire by shouting "BANG!"</span><small>Dec 17, 08:08</small></div><div class="commit"><code>9cd9d1d</code><span>The Re-Breather; Bertha's bullet holes half the size and much finer</span><small>Dec 17, 09:24</small></div><div class="commit"><code>e180f2d</code><span>Deferred Destruction Resolution (DDR); map files; experimental bounced light</span><small>Dec 17, 16:41</small></div><div class="commit"><code>8f2bfcc</code><span>Smooth destruction setting</span><small>Dec 17, 17:42</small></div><div class="commit"><code>e46926d</code><span>Cut shapes in DDR; the Cookie Cutter</span><small>Dec 17, 18:17</small></div><div class="commit"><code>c2d1c10</code><span>Shape brushes, Terrain, the Light gadget, time-of-day slider</span><small>Dec 17, 20:36</small></div><div class="commit"><code>0db7190</code><span>Custom content lives in user://, never in the project</span><small>Dec 17, 20:47</small></div><div class="commit"><code>106414d</code><span>Models break as solids, prepared on load</span><small>Dec 17, 21:29</small></div><div class="commit"><code>5cc0130</code><span>See-through F1 menus, SDFGI option, SSIL toned down; shot models don't flicker</span><small>Dec 17, 21:47</small></div><div class="commit"><code>7ef3706</code><span>Escape menu, experimental looks, water reflections, flyover shadows; VoxelGI out</span><small>Dec 17, 22:26</small></div><div class="commit"><code>cb12999</code><span>Shadows across the whole map; flyover looks like the ground; SSR removed</span><small>Dec 17, 22:51</small></div><div class="commit"><code>b0c41bc</code><span>Stylized ocean water look, with its own Video settings</span><small>Dec 17, 23:26</small></div><div class="commit"><code>a1d737d</code><span>Water: ours with ocean waves; shape, foam and caustics settings; profiles</span><small>Dec 18, 00:11</small></div><div class="commit"><code>521a8d3</code><span>Props: models made ready as maps load; cuts go on from the last one; one colour per crater</span><small>Dec 18, 06:20</small></div><div class="commit"><code>0aad2f7</code><span>Props break in cells like the map's own shapes (default), in their own looks</span><small>Dec 18, 07:53</small></div><div class="commit"><code>120ae62</code><span>Props made ready in cells as the map loads: a first hole as quick as a CSG shape's</span><small>Dec 18, 08:09</small></div><div class="commit"><code>2f645e9</code><span>Quiet broken things drawn as one model; rubble bursts freed</span><small>Dec 18, 08:34</small></div><div class="commit"><code>9802e2f</code><span>Rubble pieces bounce about; rubble in the colour of what was hit</span><small>Dec 18, 09:46</small></div><div class="commit"><code>b58cff5</code><span>Rubble pieces: shapes, sizes and spins; one draw call a material; smooth landings and fades</span><small>Dec 18, 10:16</small></div><div class="commit"><code>a48d8ef</code><span>Rattek: showcase benchmark, 1.5x rubble default, models never lose a part, no first-blast stall</span><small>Dec 18, 11:19</small></div></div>
+      </details>
+    </div>
+    <figure class="gif">
+      <video src="video/rattek_hero.mp4" poster="img/rattek_hero.jpg" width="960" height="600" muted loop playsinline controls preload="none" aria-label="A flyover of a platform in the water crowded with Christmas models, cars, bottles and blocks. Explosions go off all over it, leaving holes and craters down to the water, with rubble bouncing about. A frame rate counter reads about 80 fps."></video>
+      <figcaption style="color:#9db3bc">Rattek, in real time on the Radeon 780M (the laptop chip we use as a Steam Deck stand-in): 176 things, hundreds of explosions, craters down to the water.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#super">SUPER items</a>
+  <a href="#weapons">Weapons</a>
+  <a href="#rebreather">Re-Breather</a>
+  <a href="#worm">WORM MODE</a>
+  <a href="#rattek">Rattek</a>
+  <a href="#editor">Map editor</a>
+  <a href="#issues">To check</a>
+</nav>
+
+<section class="band" id="super">
+  <div class="wrap">
+    <h2>SUPER items</h2>
+    <p class="lead">A new class that goes on top of any item. Picking up a SUPER sweeps your hopper and fills the whole bar with one glowing orange box and a big pulsing icon. It needs no action token, nothing else fits next to it, and it runs on a clock from the moment you first use it.</p>
+    <ul class="rules"><li><i class="coin"></i><span><b>The clock:</b> the meter drains from right to left with a burning edge and ends in a big burst. (Some count down in uses instead.)</span></li><li><i class="coin"></i><span><b>Rare:</b> at most one on a map, on about one map in five, and never in a Mystery Box.</span></li><li><i class="coin"></i><span><b>Online:</b> everybody sees the same bombs and the same ending.</span></li></ul>
+    <div class="two"><figure>
+      <video src="video/evil.mp4" poster="img/evil.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="Third-person view: a stream of purple bowling bombs rolls at four orange dummies at the foot of a big wall. The blasts blow out the bottom of the wall and chunks fly. The item bar is one glowing orange box with a burning edge."></video>
+      <figcaption>Four seconds of EVIL Test Bombs at four dummies by a wall. The bottom of the wall goes with them.</figcaption>
+    </figure><div><h3 style="margin-top:0">The EVIL Test Bomb</h3><p>Ten seconds of unlimited bombs, one every fifth of a second: a purple Bowling Bomb without the follow camera. It began as a way to test destruction and stayed because it's fun. Each one hits for 52.5 in a 13.6 m blast.</p></div></div>
+    <div class="two"><figure>
+      <video src="video/savescum.mp4" poster="img/savescum.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="The player plants a giant floppy disk labelled SAVE. A rocket blows a hole in the wall and throws two dummies about. Three shouted Banger shots shatter the disk, the screen whirls into a purple vortex, and everything is back as it was: the wall whole, the dummies standing."></video>
+      <figcaption>Plant the disk, wreck the place with a rocket, shatter the disk, and it all comes back.</figcaption>
+    </figure><div><h3 style="margin-top:0">The Savescum</h3><p>A giant floppy disk grows out of your hand and slams into the ground with dirt and purple lightning. It stays there for the rest of the match.</p><ul class="rules"><li><i class="coin s"></i><span><b>Shatter it</b> (300 damage) and the screen whirls into a vortex and goes black, and the world is put back the way it was when the disk went in.</span></li><li><i class="coin s"></i><span><b>Everything comes back:</b> units (the dead too), health, items, tokens, pickups, stats, the sky and every hole in the map. In a match that's the start of the turn it was planted in, and that turn is played again.</span></li><li><i class="coin s"></i><span><b>Quick:</b> a map with 1,174 holes in it comes back in a single frame; the cut shapes are kept with the save.</span></li><li><i class="coin s"></i><span><b>Online:</b> every machine keeps its own save, and the one in charge says when.</span></li></ul></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="weapons">
+  <div class="wrap">
+    <h2>Four weapons</h2>
+    <p class="lead">A landmine, a chaingun that digs tunnels, a revolver with no trigger and a pistol that cuts shapes.</p>
+    <div class="two"><figure>
+      <video src="video/landmine.mp4" poster="img/landmine.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="A landmine stuck by a wall fades until only a small red pulse shows. A dummy walks in from the right, the mine goes off, the dummy is thrown and the base of the wall gets a hole."></video>
+      <figcaption>Planted by the wall, it fades to a red pulse; a dummy walks in from the right and sets it off.</figcaption>
+    </figure><div><h3 style="margin-top:0">Landmine</h3><p>Sticks to any surface in reach, then fades from sight but for a slow red pulse you can spot from 15 m away. It goes off when a unit comes near: 65 damage in a 9.5 m blast. Shots, blasts and losing the surface it's stuck to set it off too, and a turn waits for a mine that's about to go.</p></div></div>
+    <div class="two"><figure>
+      <video src="video/bertha.mp4" poster="img/bertha.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="First-person over the shoulder: a red chaingun spins up and pours big bullets into a thick orange slab, which ends up riddled with holes, many of them right through to the sky."></video>
+      <figcaption>Spin up, then 48 rounds into a 1 m slab: dozens of holes, many right through.</figcaption>
+    </figure><div><h3 style="margin-top:0">Big Bullet Bertha</h3><p>A chaingun: a quarter-second spin-up, then 720 rounds a minute in a wide cone, 6 damage a bullet with a steep falloff. Every bullet blows a 0.55 m hole in the map, so she digs tunnels, and her kick is strong enough for knockback jumps.</p></div></div>
+    <div class="two"><figure>
+      <video src="video/banger.mp4" poster="img/banger.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="A dummy holds a revolver toward another dummy. A quiet sound does nothing, a medium one fires for 48 damage, and a full-volume one fires for 85, killing the target, with a big BANG!!!! and a kill camera that reads SCREAMED AT."></video>
+      <figcaption>Too quiet: no shot. A medium shout: 48 damage. Full volume: 85, and "SCREAMED AT". (The shouts here are made-up sounds fed to the game; no microphone was used.)</figcaption>
+    </figure><div><h3 style="margin-top:0">The Banger</h3><p>A revolver with no trigger: you fire it by shouting <b>"BANG!"</b> It listens for a sudden, loud, highish sound, and the louder the shout, the more damage (15 up to 85), kick and noise. Six shots a load. The reticle shows how loud you are and why a shout didn't count, and the settings have a microphone test.</p><p class="note">The microphone is only open while you hold one on your own turn. Nothing it hears is kept or sent: the other players only get how loud each shot was.</p></div></div>
+    <div class="two"><figure>
+      <video src="video/cookie.mp4" poster="img/cookie.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="A unit fires a pistol at a thick wall eight times. Each shot cuts a hole of a different shape right through it: a chess pawn, a hand, a unit&#x27;s outline, a coyote, a slash and more."></video>
+      <figcaption>Eight shots through a 1.2 m wall, a different shape each time.</figcaption>
+    </figure><div><h3 style="margin-top:0">Cookie Cutter</h3><p>A pistol whose shots cut a random shape, about 2.6 m across, out of whatever they hit: a box, a capsule, a slash, a cone, or an outline pushed straight through. The outlines are a character, a chess pawn, a crown, a hand, a heart and a skull (from Kenney's CC0 Board Game Icons), a unit's own silhouette, and a coyote.</p><figure><img src="img/cut_outlines.jpg" alt="Top: a pink wall with eight holes in it, each a different shape: a crown, a slash, a box, a unit silhouette, a capsule, a cone. Bottom: the eight outlines: character, chess pawn, coyote, crown, hand, heart, skull and unit" width="960" height="1094" loading="lazy"><figcaption>Eight shots, seven shapes, and every outline it can cut.</figcaption></figure></div></div>
+  </div>
+</section>
+
+<section class="band" id="rebreather">
+  <div class="wrap">
+    <h2>The Re-Breather</h2>
+    <div class="two"><figure>
+      <video src="video/rebreather.mp4" poster="img/rebreather.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="A unit wearing a blue cap with oxygen tanks drops into the water, swims along the surface, dives and stops under water, and bursts of bubbles rise past it."></video>
+      <figcaption>Swimming and diving with the mask on, and the bubbles that count out the air (the clock is sped up for the clip).</figcaption>
+    </figure><div><p class="lead">A new DEFENSE item: a swimming mask, a C-PAP mask and an "I ♥ Breathing" cap with oxygen tanks. With it on, water doesn't kill you. You swim.</p><ul class="rules"><li><i class="coin s"></i><span><b>15 seconds of air</b> under water, counted out in bursts of bubbles: one puff, two, three, then all of it.</span></li><li><i class="coin s"></i><span><b>Only on your turn:</b> the air only runs out while it's your go.</span></li><li><i class="coin s"></i><span><b>Without it,</b> the water kills as it always has.</span></li></ul></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="worm">
+  <div class="wrap">
+    <h2>WORM MODE</h2>
+    <div class="two"><figure>
+      <video src="video/worm.mp4" poster="img/worm.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="An orange worm crawls up the side of a green block and onto its top. A dummy there shoots it once; the worm&#x27;s head pops off, flies, and lands beside it as a second worm."></video>
+      <figcaption>Up the side of a block, one shot from a dummy on top, and the head pops off and lands as a copy.</figcaption>
+    </figure><div><p class="lead">A boon that turns you into a worm. Small, slow and hardly able to jump, with no feet for skates or boots, but it crawls up, over and around anything, ceilings included.</p><ul class="rules"><li><i class="coin"></i><span><b>Clings to everything:</b> it goes over edges and round corners without letting go, and hangs from a ceiling as long as it likes. Jump drops it off; launch pads still throw it.</span></li><li><i class="coin"></i><span><b>A health bar each:</b> every WORM MODE you carry is a whole extra health bar.</span></li><li><i class="coin"></i><span><b>Copies:</b> when one is used up, the unit's head pops off, grows a tail in the air and lands as a copy of the unit. The copy plays next, ahead of whoever was due, then withers. The unit's own head pops back up a beat later.</span></li></ul><p class="note">Units can now join a match part way through: the rules, the roster, the saves and online play all know about copies.</p></div></div>
+  </div>
+</section>
+
+<section class="band" id="rattek">
+  <div class="wrap">
+    <h2>Rattek: everything breaks</h2>
+    <p class="lead">Explosions blow real holes in the map now: in walls, floors, moving platforms, boxes and anybody's imported models. Rattek is our name for the whole destruction suite: the cutting, the rubble, all of it. It went through three versions in two days.</p>
+    <h3>The benchmark</h3>
+    <p>Same scene, same seed, real time, on the Radeon 780M at 1280×800 with vsync off. That's the laptop chip we use as a stand-in for the Steam Deck. 176 things on a platform in the water, about 570 explosions: a 26-second flyover barrage with huge craters down to the water, then three close-ups. Left: the build from before Rattek's cell cutting. Right: Rattek now.</p>
+    <div class="wide" style="max-width:1240px">
+      <video src="video/rattek_benchmark.mp4" poster="img/rattek_benchmark.jpg" width="1440" height="496" muted loop playsinline controls preload="none" aria-label="Two views side by side of the same platform being blown apart, each with a frame rate counter and a frame time graph. Left is labelled Before Rattek, right RATTEK. It ends on a table of results."></video>
+    </div>
+    <div class="figs"><div><b>726</b><span>holes made (592 before)</span></div><div><b>107 fps</b><span>average, the same as before</span></div><div><b>46 fps</b><span>1% low (43 before)</span></div><div><b>91</b><span>frames under 60 fps (111 before)</span></div></div>
+    <p class="note">In the close-ups the old build was a little quicker on average (124 against 120 fps), and Rattek throws half as much rubble again there. Its lead is in smoothness and in how many holes it gets through.</p>
+
+    <h3>How it works</h3>
+    <ul class="rules"><li><i class="coin"></i><span><b>Damage is a list of holes.</b> Other threads work out what's left, and that's what you see and collide with in place of the thing itself. Nothing that refers to the thing has to know.</span></li><li><i class="coin"></i><span><b>Cells:</b> the map's shapes are cut in cells, and a cell that gets crowded is halved. Each new hole is cut out of what's left of its own cell only, so the thousandth hole costs what the first did. We call that Deferred Destruction Resolution (DDR). Cuts run two to four at a time on worker threads, nearest first, and the collision is built off the main thread too.</span></li><li><i class="coin"></i><span><b>Exact collision:</b> what you see is what you bump into, holes and all.</span></li><li><i class="coin"></i><span><b>It floats:</b> what's left stays where it was, no gravity, and small loose bits are cleared away. Up to 3,000 holes a map.</span></li><li><i class="coin"></i><span><b>One model again:</b> once a broken thing has been quiet for three quarters of a second, its cells are drawn as one model, one draw call per material.</span></li><li><i class="coin"></i><span><b>Online:</b> the machine in charge sends the holes, 18 bytes each (44 for a shaped one), and every machine cuts the same shapes from them.</span></li></ul>
+    <h3>Models break too</h3>
+<p>Imported models break the same way as the map's own shapes, in their own looks: textures, vertex colours and materials stay on. Each one is made into a closed solid first, so a hole goes into it instead of through a hollow shell, and the inside of each crater takes one colour: the part it was shot into.</p><p>Each kind of model is made ready, cut into cells, while the map loads, so the first hole in a model is as quick as one in a plain block. A match waits for that after its intro.</p>
+    <figure class="wide" style="max-width:1240px">
+      <video src="video/tunnel_compare.mp4" poster="img/tunnel_compare.jpg" width="1920" height="404" muted loop playsinline controls preload="none" aria-label="Three views of a gingerbread house side by side while Big Bullet Bertha fires into it. The left one updates in jumps, the middle one keeps up better, the right one opens a tunnel smoothly."></video>
+      <figcaption>Bertha digging through a gingerbread house, three ways: before, the first fix for models, and models cut in cells like the map's own shapes.</figcaption>
+    </figure>
+    <div class="grid">
+      <figure><img src="img/inside_colours.jpg" alt="Close-ups of a gingerbread house and a snowman with holes in them, before and after: before, the insides of the holes are speckled with many colours; after, each hole's inside is one colour" width="1280" height="1360" loading="lazy"><figcaption>Inside colours: before, every triangle took the nearest colour; now it's one colour per crater.</figcaption></figure>
+      <figure><img src="img/draw_calls.jpg" alt="The same broken gingerbread house twice, in cells and merged into one model, and a black picture of the difference between them with only a few specks" width="1280" height="400" loading="lazy"><figcaption>Quiet things merged into one model look the same as their cells (right: the difference, made six times brighter).</figcaption></figure>
+      <figure><img src="img/smooth_holes.jpg" alt="Rocket holes and bullet holes in a wall, flat shaded on the left and shaded round on the right" width="1280" height="800" loading="lazy"><figcaption>Settings › Video › Smooth destruction (off by default) shades the insides of holes round, with no more triangles or draw calls.</figcaption></figure>
+    </div>
+
+    <h3>Rubble</h3>
+    <p>Flying chunks are particles. On top of those, a few pieces of every blast bounce about for a few seconds. They aren't physics bodies: each is a point moved by hand with one ray a physics frame. It lands on its lowest corner, slides along the ground, tips onto the face it would lie on, then shrinks down to the floor and fades, each piece in its own time.</p>
+    <ul class="rules"><li><i class="coin s"></i><span><b>Eleven shapes:</b> rocks, angular bits and L-shaped broken concrete, warped a little, in all sizes and spins, in the colour of whatever was hit.</span></li><li><i class="coin s"></i><span><b>Cheap:</b> one draw call per material, no shadows, at most 128 at a time.</span></li><li><i class="coin s"></i><span><b>Your own:</b> they're never saved or sent. Every machine has its own.</span></li></ul>
+    <div class="grid">
+      <figure>
+        <video src="video/rubble_landing.mp4" poster="img/rubble_landing.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="Close-up at half speed: rubble pieces land on snow, slide, tip over onto a flat face, then shrink down into the ground and fade"></video>
+        <figcaption>Landing, sliding, tipping over and fading, at half speed.</figcaption>
+      </figure>
+      <figure>
+        <video src="video/rubble_shapes.mp4" poster="img/rubble_shapes.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="A wooden wall and a gingerbread house blown apart, with chunks of rubble in many shapes and sizes bouncing out"></video>
+        <figcaption>All the sizes and shapes, from a wall and a gingerbread house.</figcaption>
+      </figure>
+      <figure>
+        <video src="video/barrage.mp4" poster="img/barrage.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="A gingerbread house, a Christmas tree, a snowman and a toy train hit by many small explosions, chunks of each flying off in its own colours"></video>
+        <figcaption>A few big models under a lot of small explosions.</figcaption>
+      </figure>
+    </div>
+    <div class="two">
+      <figure><img src="img/rubble_shapes_all.jpg" alt="Eleven grey rubble shapes in two rows: rocks, a block, a slab, a wedge, an L-shaped piece, a step, a notched chunk and flatter rocks" width="1400" height="640" loading="lazy"><figcaption>The eleven shapes.</figcaption></figure>
+      <figure><img src="img/rubble_colours.jpg" alt="Two pictures of a gingerbread house under fire: before, the rubble and the crater are bright green; after, they're gingerbread brown" width="1280" height="720" loading="lazy"><figcaption>Rubble now comes in the colour of the part that was hit (left, before: green).</figcaption></figure>
+    </div>
+
+    <h3>Before and after DDR, the long version</h3>
+    <p>Six scenarios, each run on the old cutting and on DDR, on the RTX 4060: digging a tunnel, shooting up a building, complicated shapes, a rocket barrage, the limit (3,000 bullet holes at one block, 120 a second) and rewinding with the Savescum. With sound.</p>
+    <div class="two"><figure>
+      <video src="video/ddr_before_after.mp4" poster="img/ddr_before_after.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Six destruction scenarios, each shown before and after, with hole counts and frame times underneath. It ends on a results table."></video>
+      <figcaption>3½ minutes, six scenarios.</figcaption>
+    </figure><figure><img src="img/ddr_table.jpg" alt="Results table: digging a tunnel 160 holes before, 416 after, shown after 1.52 s before and 0.23 s after; shooting up a building 197 and 215 holes, 0.52 s and 0.10 s; complicated shapes 109 and 114, 0.40 s and 0.15 s; rocket barrage 66 and 66, 0.88 s and 0.10 s; the limit 160 and 2,766 holes, 1.55 s and 1.00 s; rewinding 480 holes full before, 1,174 holes back in 0.00 s after" width="1280" height="720" loading="lazy"><figcaption>The results: more holes, shown sooner, with fewer missed frames.</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="band alt" id="editor">
+  <div class="wrap">
+    <h2>Map editor: lights and map files</h2>
+    <p class="lead">The first light you can place, a time of day you can set, and maps you can save as a file and hand to someone.</p>
+    <div class="two"><figure>
+      <video src="video/lights.mp4" poster="img/lights.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="The map editor with its dev window open. The time of day slider is dragged to evening, then night, and the sky glides there. Three lights are dragged out onto the map and light up a rock, an arch and a building frame; one is turned blue and brighter from its right-click menu."></video>
+      <figcaption>Time of day to night, three Lights down, and one turned blue and brighter from its right-click menu.</figcaption>
+    </figure><div><h3 style="margin-top:0">The Light gadget and the time of day</h3><p>Map Gadgets is the new heading for trampolines, turrets and now lights: an omni light with its colour, reach and brightness in its right-click menu. Lights cost something every frame, so there's a soft budget of 16 a map; the editor keeps to it unless you switch that off, and importing a map over it warns you.</p><p>The time of day is a slider that snaps to day, evening and night, and the sky glides there.</p></div></div>
+    <div class="grid">
+      <figure><video src="video/time_of_day.mp4" poster="img/time_of_day.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="The whole arena from high up as the sky glides from day to an orange evening and then to a dark, cloudy night"></video><figcaption>The sky gliding from day to evening to night.</figcaption></figure>
+      <figure><img src="img/lights_night.jpg" alt="The arena at night with coloured lights glowing on the spires and reflecting in the water" width="1280" height="720" loading="lazy"><figcaption>Light gadgets on the spires at night.</figcaption></figure>
+      <figure><img src="img/time_evening.jpg" alt="The whole arena at evening under an orange sky" width="1280" height="720" loading="lazy"><figcaption>Evening.</figcaption></figure>
+    </div>
+    <h3>Map files</h3>
+    <ul class="rules"><li><i class="coin"></i><span><b>.sloppomap:</b> export a map as a file from the Map tab, and import one, or drop it on the game window. Your own models and materials go along inside it.</span></li><li><i class="coin"></i><span><b>Plain values only:</b> a map file never holds game files or code, so a map from somebody else is just data.</span></li><li><i class="coin"></i><span><b>Old files keep working:</b> every map the game has is kept as a file and read back by the tests on every run. If a piece is made differently now, importing asks: upgrade it, or keep it as it was.</span></li><li><i class="coin"></i><span><b>Your stuff stays yours:</b> maps, prefabs and dropped-in models now live in your own user folder, never in the game's files.</span></li></ul>
+  </div>
+</section>
+
+<section class="band" id="issues">
+  <div class="wrap">
+    <h2>Not checked yet</h2>
+    <p class="lead">Loose ends from these changes.</p>
+<ul class="issues"><li><b>Not on a real Steam Deck yet:</b> the benchmark ran on the Radeon 780M as a stand-in, which is quicker than the Deck's own chip.</li><li><b>Close-ups:</b> in the benchmark's close-ups Rattek averaged a little under the old build (120 against 124 fps).</li><li><b>After each Godot update</b>, the collision built on other threads needs checking: it leans on how Godot's physics is built in.</li><li><b>The whole test suite</b> was last run part way through the update. The tests for destruction, models, matches, the Savescum and online play pass after the last changes.</li><li class="ok"><b>Editing together</b> is still for later: the map editor is one player alone, in Editor Mode.</li></ul>
+  </div>
+</section>
+<script>
+// Clips play while they're on screen. Not if you'd rather have less motion: then they wait for a click.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+    if(e.isIntersecting){if(!v.dataset.stopped)v.play().catch(()=>{})}
+    else if(!v.paused){v.dataset.auto=1;v.pause()}}),{threshold:.35});
+  document.querySelectorAll('video').forEach(v=>{
+    v.addEventListener('pause',()=>{if(v.dataset.auto)delete v.dataset.auto;else v.dataset.stopped=1});
+    v.addEventListener('play',()=>{delete v.dataset.stopped});
+    seen.observe(v)});
+}
+
+</script>
+</body>
+</html>
